@@ -105,6 +105,7 @@ import windowsSecurityEditionsFeaturesMarkdown from "./windowsSecurityEditionsFe
 import windowsSecurityUsersGroupsAccountManagementMarkdown from "./windowsSecurityUsersGroupsAccountManagementLessonContent.mjs";
 import windowsSecurityFileSystemsPermissionsOwnershipMarkdown from "./windowsSecurityFileSystemsPermissionsOwnershipLessonContent.mjs";
 import cryptographyIntroductionMarkdown from "./cryptographyIntroductionLessonContent.mjs";
+import cryptographyHistoryEvolutionMarkdown from "./cryptographyHistoryEvolutionLessonContent.mjs";
 
 // EXPANDED COURSE LESSON BUILDER
 // ============================================
@@ -1762,6 +1763,12 @@ const cryptographyIntroductionAuthoredDelivery = makeAuthoredMarkdownDelivery(
   cryptographyIntroductionMarkdown,
   "cryptography-01-hashing-and-data-integrity",
   "A complete, four-part introduction to cryptography covering its foundations and history, confidentiality and integrity goals, plaintext and ciphertext, symmetric and asymmetric encryption, hashing, HMACs, digital signatures, PKI, TLS, password hashing, practical Python exercises, assessments, and a secure cryptography toolkit project.",
+  {}
+);
+const cryptographyHistoryEvolutionAuthoredDelivery = makeAuthoredMarkdownDelivery(
+  cryptographyHistoryEvolutionMarkdown,
+  "cryptography-02-symmetric-encryption",
+  "A complete, four-part history of cryptography covering ancient and classical ciphers, the Enigma machine, DES and AES, public-key cryptography, hashing, TLS, certificates, ECC, secure messaging, cryptocurrency, cloud computing, practical Python demonstrations, and a Kai assessment project.",
   {}
 );
 const cybersecurityFundamentalsThreatsVulnerabilitiesRiskAuthoredDelivery = makeAuthoredMarkdownDelivery(
@@ -5455,6 +5462,18 @@ for (const lesson of lessons.cryptography || []) {
     lesson.description = "A complete, four-part introduction to cryptography covering foundations, modern algorithms, practical Python exercises, security assessments, and a secure cryptography toolkit project.";
     lesson.level = "Beginner";
     lesson.delivery = cryptographyIntroductionAuthoredDelivery;
+    break;
+  }
+}
+
+// Replace the matching second Cryptography placeholder with the supplied
+// history lesson while preserving its stable identity, position, and URL key.
+for (const lesson of lessons.cryptography || []) {
+  if (lesson.id === "cryptography-02-symmetric-encryption") {
+    lesson.title = "Cryptography: History and Evolution of Cryptography";
+    lesson.description = "A complete, four-part history of cryptography covering ancient ciphers, mechanical and computer cryptography, modern algorithms, practical Python demonstrations, and real-world applications.";
+    lesson.level = "Beginner";
+    lesson.delivery = cryptographyHistoryEvolutionAuthoredDelivery;
     break;
   }
 }
