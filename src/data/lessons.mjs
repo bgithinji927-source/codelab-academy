@@ -115,6 +115,7 @@ import identityAccessManagementUsersGroupsRolesPermissionsMarkdown from "./ident
 import webApplicationSecurityIntroductionMarkdown from "./webApplicationSecurityIntroductionLessonContent.mjs";
 import webApplicationSecurityArchitectureComponentsMarkdown from "./webApplicationSecurityArchitectureComponentsLessonContent.mjs";
 import webApplicationSecurityHttpHttpsFundamentalsMarkdown from "./webApplicationSecurityHttpHttpsFundamentalsLessonContent.mjs";
+import webApplicationSecurityBrowserServerCommunicationMarkdown from "./webApplicationSecurityBrowserServerCommunicationLessonContent.mjs";
 
 // EXPANDED COURSE LESSON BUILDER
 // ============================================
@@ -1832,6 +1833,12 @@ const webApplicationSecurityHttpHttpsFundamentalsAuthoredDelivery = makeAuthored
   webApplicationSecurityHttpHttpsFundamentalsMarkdown,
   "web-application-security-03-secure-headers-and-dependencies",
   "A complete, four-part practical lesson on HTTP and HTTPS security fundamentals covering request-response communication, TLS handshakes and certificates, network attacks, HSTS, cookies and security headers, browser and command-line inspection, secure Node.js HTTPS configuration, and a Firebox communication security audit project.",
+  {}
+);
+const webApplicationSecurityBrowserServerCommunicationAuthoredDelivery = makeAuthoredMarkdownDelivery(
+  webApplicationSecurityBrowserServerCommunicationMarkdown,
+  "web-application-security-04-threat-modeling-and-testing",
+  "A complete, four-part practical lesson tracing browser–server communication from URLs, DNS, IP networking, TCP/QUIC and TLS through HTTP requests, proxies, APIs, databases, browser rendering and security troubleshooting, with an Express implementation, interview assessment and monitoring project.",
   {}
 );
 const cybersecurityFundamentalsThreatsVulnerabilitiesRiskAuthoredDelivery = makeAuthoredMarkdownDelivery(
@@ -5641,6 +5648,17 @@ for (const lesson of lessons["web-application-security"] || []) {
     lesson.description = "A complete, four-part practical lesson on HTTP and HTTPS, TLS, certificates, secure cookies and headers, attack defenses, hands-on server configuration, and a communication security audit project.";
     lesson.level = "Beginner";
     lesson.delivery = webApplicationSecurityHttpHttpsFundamentalsAuthoredDelivery;
+    break;
+  }
+}
+
+// Replace the matching browser and web server communication placeholder in place.
+for (const lesson of lessons["web-application-security"] || []) {
+  if (lesson.id === "web-application-security-04-threat-modeling-and-testing") {
+    lesson.title = "Web Application Security: How Browsers and Web Servers Communicate";
+    lesson.description = "A complete, four-part practical lesson on the browser–server request journey, DNS and networking, TLS and HTTP, reverse proxies, APIs, CORS, sessions, databases, caching, browser rendering, secure implementation, troubleshooting, and communication monitoring.";
+    lesson.level = "Beginner";
+    lesson.delivery = webApplicationSecurityBrowserServerCommunicationAuthoredDelivery;
     break;
   }
 }
