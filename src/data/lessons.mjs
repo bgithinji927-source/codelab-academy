@@ -104,6 +104,7 @@ import windowsSecurityArchitectureComponentsMarkdown from "./windowsSecurityArch
 import windowsSecurityEditionsFeaturesMarkdown from "./windowsSecurityEditionsFeaturesLessonContent.mjs";
 import windowsSecurityUsersGroupsAccountManagementMarkdown from "./windowsSecurityUsersGroupsAccountManagementLessonContent.mjs";
 import windowsSecurityFileSystemsPermissionsOwnershipMarkdown from "./windowsSecurityFileSystemsPermissionsOwnershipLessonContent.mjs";
+import cryptographyIntroductionMarkdown from "./cryptographyIntroductionLessonContent.mjs";
 
 // EXPANDED COURSE LESSON BUILDER
 // ============================================
@@ -1755,6 +1756,12 @@ const windowsSecurityFileSystemsPermissionsOwnershipAuthoredDelivery = makeAutho
   windowsSecurityFileSystemsPermissionsOwnershipMarkdown,
   "windows-security-05-windows-file-systems-permissions-and-ownership",
   "A complete, four-part Windows Security lesson on Windows file systems, NTFS, paths, metadata, ACLs, DACLs, SACLs, permissions, ownership, inheritance, share permissions, PowerShell, icacls, takeown, encryption, auditing, and a practical file-security project.",
+  {}
+);
+const cryptographyIntroductionAuthoredDelivery = makeAuthoredMarkdownDelivery(
+  cryptographyIntroductionMarkdown,
+  "cryptography-01-hashing-and-data-integrity",
+  "A complete, four-part introduction to cryptography covering its foundations and history, confidentiality and integrity goals, plaintext and ciphertext, symmetric and asymmetric encryption, hashing, HMACs, digital signatures, PKI, TLS, password hashing, practical Python exercises, assessments, and a secure cryptography toolkit project.",
   {}
 );
 const cybersecurityFundamentalsThreatsVulnerabilitiesRiskAuthoredDelivery = makeAuthoredMarkdownDelivery(
@@ -5436,6 +5443,18 @@ for (const lesson of lessons["windows-security"] || []) {
     lesson.description = "Learn Windows file systems, NTFS, paths, metadata, ACLs, permissions, ownership, inheritance, share permissions, PowerShell, icacls, takeown, encryption, auditing, and practical file-security administration.";
     lesson.level = "Beginner";
     lesson.delivery = windowsSecurityFileSystemsPermissionsOwnershipAuthoredDelivery;
+    break;
+  }
+}
+
+// Replace the matching first Cryptography placeholder with the supplied
+// authored lesson while preserving its stable identity, position, and URL key.
+for (const lesson of lessons.cryptography || []) {
+  if (lesson.id === "cryptography-01-hashing-and-data-integrity") {
+    lesson.title = "Cryptography: Introduction to Cryptography";
+    lesson.description = "A complete, four-part introduction to cryptography covering foundations, modern algorithms, practical Python exercises, security assessments, and a secure cryptography toolkit project.";
+    lesson.level = "Beginner";
+    lesson.delivery = cryptographyIntroductionAuthoredDelivery;
     break;
   }
 }
