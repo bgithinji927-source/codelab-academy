@@ -106,6 +106,7 @@ import windowsSecurityUsersGroupsAccountManagementMarkdown from "./windowsSecuri
 import windowsSecurityFileSystemsPermissionsOwnershipMarkdown from "./windowsSecurityFileSystemsPermissionsOwnershipLessonContent.mjs";
 import cryptographyIntroductionMarkdown from "./cryptographyIntroductionLessonContent.mjs";
 import cryptographyHistoryEvolutionMarkdown from "./cryptographyHistoryEvolutionLessonContent.mjs";
+import cryptographyFundamentalsMarkdown from "./cryptographyFundamentalsLessonContent.mjs";
 
 // EXPANDED COURSE LESSON BUILDER
 // ============================================
@@ -1769,6 +1770,12 @@ const cryptographyHistoryEvolutionAuthoredDelivery = makeAuthoredMarkdownDeliver
   cryptographyHistoryEvolutionMarkdown,
   "cryptography-02-symmetric-encryption",
   "A complete, four-part history of cryptography covering ancient and classical ciphers, the Enigma machine, DES and AES, public-key cryptography, hashing, TLS, certificates, ECC, secure messaging, cryptocurrency, cloud computing, practical Python demonstrations, and a Kai assessment project.",
+  {}
+);
+const cryptographyFundamentalsAuthoredDelivery = makeAuthoredMarkdownDelivery(
+  cryptographyFundamentalsMarkdown,
+  "cryptography-03-asymmetric-keys-and-exchange",
+  "A complete, four-part Cryptography Fundamentals lesson covering security goals, cryptographic terminology, encoding versus encryption and hashing, symmetric and asymmetric cryptography, key exchange, hashes, MACs, digital signatures, hybrid cryptography, key generation, nonces, password hashing, practical Python implementation, key management, and a secure communication project.",
   {}
 );
 const cybersecurityFundamentalsThreatsVulnerabilitiesRiskAuthoredDelivery = makeAuthoredMarkdownDelivery(
@@ -5474,6 +5481,18 @@ for (const lesson of lessons.cryptography || []) {
     lesson.description = "A complete, four-part history of cryptography covering ancient ciphers, mechanical and computer cryptography, modern algorithms, practical Python demonstrations, and real-world applications.";
     lesson.level = "Beginner";
     lesson.delivery = cryptographyHistoryEvolutionAuthoredDelivery;
+    break;
+  }
+}
+
+// Replace the matching third Cryptography placeholder with the supplied
+// fundamentals lesson while preserving its stable identity, position, and URL key.
+for (const lesson of lessons.cryptography || []) {
+  if (lesson.id === "cryptography-03-asymmetric-keys-and-exchange") {
+    lesson.title = "Cryptography: Cryptography Fundamentals";
+    lesson.description = "A complete, four-part Cryptography Fundamentals lesson covering security goals, terminology, modern cryptographic families, practical Python implementation, key management, and a secure communication project.";
+    lesson.level = "Beginner";
+    lesson.delivery = cryptographyFundamentalsAuthoredDelivery;
     break;
   }
 }
