@@ -110,6 +110,7 @@ import cryptographyFundamentalsMarkdown from "./cryptographyFundamentalsLessonCo
 import cryptographyPlaintextCiphertextMarkdown from "./cryptographyPlaintextCiphertextLessonContent.mjs";
 import identityAccessManagementIntroductionMarkdown from "./identityAccessManagementIntroductionLessonContent.mjs";
 import identityManagementFundamentalsMarkdown from "./identityManagementFundamentalsLessonContent.mjs";
+import iamArchitectureComponentsMarkdown from "./iamArchitectureComponentsLessonContent.mjs";
 
 // EXPANDED COURSE LESSON BUILDER
 // ============================================
@@ -1797,6 +1798,12 @@ const identityManagementFundamentalsAuthoredDelivery = makeAuthoredMarkdownDeliv
   identityManagementFundamentalsMarkdown,
   "identity-access-management-02-authorization-and-rbac",
   "A complete, four-part lesson on identity management covering digital identities and attributes, identity repositories and directories, provisioning, deprovisioning, joiner-mover-leaver processes, synchronization, identity governance, access reviews, privilege creep, segregation of duties, privileged identity management, SCIM, practical Python and database implementation, technical interview questions, and a Firebox Enterprise identity-management project.",
+  {}
+);
+const iamArchitectureComponentsAuthoredDelivery = makeAuthoredMarkdownDelivery(
+  iamArchitectureComponentsMarkdown,
+  "identity-access-management-03-least-privilege",
+  "A complete, four-part lesson on IAM architecture covering identity providers, authentication services, authorization engines, policy decision and enforcement points, repositories, directories, credentials, MFA, tokens, sessions, SSO, federation protocols, governance, auditing, practical IAM middleware, technical interview questions, and an enterprise IAM architecture project.",
   {}
 );
 const cybersecurityFundamentalsThreatsVulnerabilitiesRiskAuthoredDelivery = makeAuthoredMarkdownDelivery(
@@ -5550,6 +5557,18 @@ for (const lesson of lessons["identity-access-management"] || []) {
     lesson.description = "A complete, four-part lesson on identity management covering digital identities, lifecycle processes, governance, practical Python and database implementation, technical interview questions, and a Firebox Enterprise identity-management project.";
     lesson.level = "Beginner";
     lesson.delivery = identityManagementFundamentalsAuthoredDelivery;
+    break;
+  }
+}
+
+// Replace the matching third Identity & Access Management placeholder with
+// the supplied authored architecture lesson while preserving its stable identity, position, and URL key.
+for (const lesson of lessons["identity-access-management"] || []) {
+  if (lesson.id === "identity-access-management-03-least-privilege") {
+    lesson.title = "Identity & Access Management: Core Components of IAM Architecture";
+    lesson.description = "A complete, four-part lesson on IAM architecture covering core components, authentication, authorization, tokens, federation, governance, practical middleware, technical interview questions, and an enterprise IAM architecture project.";
+    lesson.level = "Beginner";
+    lesson.delivery = iamArchitectureComponentsAuthoredDelivery;
     break;
   }
 }
