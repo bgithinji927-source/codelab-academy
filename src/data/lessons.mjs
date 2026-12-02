@@ -107,6 +107,7 @@ import windowsSecurityFileSystemsPermissionsOwnershipMarkdown from "./windowsSec
 import cryptographyIntroductionMarkdown from "./cryptographyIntroductionLessonContent.mjs";
 import cryptographyHistoryEvolutionMarkdown from "./cryptographyHistoryEvolutionLessonContent.mjs";
 import cryptographyFundamentalsMarkdown from "./cryptographyFundamentalsLessonContent.mjs";
+import cryptographyPlaintextCiphertextMarkdown from "./cryptographyPlaintextCiphertextLessonContent.mjs";
 
 // EXPANDED COURSE LESSON BUILDER
 // ============================================
@@ -1776,6 +1777,12 @@ const cryptographyFundamentalsAuthoredDelivery = makeAuthoredMarkdownDelivery(
   cryptographyFundamentalsMarkdown,
   "cryptography-03-asymmetric-keys-and-exchange",
   "A complete, four-part Cryptography Fundamentals lesson covering security goals, cryptographic terminology, encoding versus encryption and hashing, symmetric and asymmetric cryptography, key exchange, hashes, MACs, digital signatures, hybrid cryptography, key generation, nonces, password hashing, practical Python implementation, key management, and a secure communication project.",
+  {}
+);
+const cryptographyPlaintextCiphertextAuthoredDelivery = makeAuthoredMarkdownDelivery(
+  cryptographyPlaintextCiphertextMarkdown,
+  "cryptography-04-digital-signatures-pki-and-tls",
+  "A complete, four-part lesson on plaintext and ciphertext covering encryption states, keys, character encoding, classical and modern encryption, AES modes, metadata, tamper detection, practical Python implementation, decryption, authenticated encryption, assessments, and a plaintext-and-ciphertext management project.",
   {}
 );
 const cybersecurityFundamentalsThreatsVulnerabilitiesRiskAuthoredDelivery = makeAuthoredMarkdownDelivery(
@@ -5493,6 +5500,18 @@ for (const lesson of lessons.cryptography || []) {
     lesson.description = "A complete, four-part Cryptography Fundamentals lesson covering security goals, terminology, modern cryptographic families, practical Python implementation, key management, and a secure communication project.";
     lesson.level = "Beginner";
     lesson.delivery = cryptographyFundamentalsAuthoredDelivery;
+    break;
+  }
+}
+
+// Replace the matching fourth Cryptography placeholder with the supplied
+// plaintext-and-ciphertext lesson while preserving its stable identity, position, and URL key.
+for (const lesson of lessons.cryptography || []) {
+  if (lesson.id === "cryptography-04-digital-signatures-pki-and-tls") {
+    lesson.title = "Cryptography: Plaintext and Ciphertext";
+    lesson.description = "A complete, four-part lesson on plaintext and ciphertext covering encryption states, keys, encoding, AES modes, practical Python implementation, authenticated encryption, and a secure data-management project.";
+    lesson.level = "Beginner";
+    lesson.delivery = cryptographyPlaintextCiphertextAuthoredDelivery;
     break;
   }
 }
