@@ -108,6 +108,7 @@ import cryptographyIntroductionMarkdown from "./cryptographyIntroductionLessonCo
 import cryptographyHistoryEvolutionMarkdown from "./cryptographyHistoryEvolutionLessonContent.mjs";
 import cryptographyFundamentalsMarkdown from "./cryptographyFundamentalsLessonContent.mjs";
 import cryptographyPlaintextCiphertextMarkdown from "./cryptographyPlaintextCiphertextLessonContent.mjs";
+import identityAccessManagementIntroductionMarkdown from "./identityAccessManagementIntroductionLessonContent.mjs";
 
 // EXPANDED COURSE LESSON BUILDER
 // ============================================
@@ -1783,6 +1784,12 @@ const cryptographyPlaintextCiphertextAuthoredDelivery = makeAuthoredMarkdownDeli
   cryptographyPlaintextCiphertextMarkdown,
   "cryptography-04-digital-signatures-pki-and-tls",
   "A complete, four-part lesson on plaintext and ciphertext covering encryption states, keys, character encoding, classical and modern encryption, AES modes, metadata, tamper detection, practical Python implementation, decryption, authenticated encryption, assessments, and a plaintext-and-ciphertext management project.",
+  {}
+);
+const identityAccessManagementIntroductionAuthoredDelivery = makeAuthoredMarkdownDelivery(
+  identityAccessManagementIntroductionMarkdown,
+  "identity-access-management-01-authentication-and-factors",
+  "A complete, four-part introduction to Identity and Access Management covering digital identities, identification, authentication, authorization, access control, least privilege, identity lifecycle management, IAM components, MFA, SSO, federation, OAuth, OIDC, SAML, RBAC, ABAC, directory services, cloud IAM, Zero Trust, practical Python implementation, technical interview questions, and a Firebox Enterprise IAM project.",
   {}
 );
 const cybersecurityFundamentalsThreatsVulnerabilitiesRiskAuthoredDelivery = makeAuthoredMarkdownDelivery(
@@ -5512,6 +5519,18 @@ for (const lesson of lessons.cryptography || []) {
     lesson.description = "A complete, four-part lesson on plaintext and ciphertext covering encryption states, keys, encoding, AES modes, practical Python implementation, authenticated encryption, and a secure data-management project.";
     lesson.level = "Beginner";
     lesson.delivery = cryptographyPlaintextCiphertextAuthoredDelivery;
+    break;
+  }
+}
+
+// Replace the matching first Identity & Access Management placeholder with the
+// supplied authored introduction while preserving its stable identity, position, and URL key.
+for (const lesson of lessons["identity-access-management"] || []) {
+  if (lesson.id === "identity-access-management-01-authentication-and-factors") {
+    lesson.title = "Identity & Access Management: Introduction to Identity and Access Management";
+    lesson.description = "A complete, four-part introduction to IAM covering digital identities, authentication, authorization, access control, lifecycle management, modern IAM technologies, practical implementation, technical interview questions, and a Firebox Enterprise IAM project.";
+    lesson.level = "Beginner";
+    lesson.delivery = identityAccessManagementIntroductionAuthoredDelivery;
     break;
   }
 }
