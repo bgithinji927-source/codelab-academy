@@ -111,6 +111,7 @@ import cryptographyPlaintextCiphertextMarkdown from "./cryptographyPlaintextCiph
 import identityAccessManagementIntroductionMarkdown from "./identityAccessManagementIntroductionLessonContent.mjs";
 import identityManagementFundamentalsMarkdown from "./identityManagementFundamentalsLessonContent.mjs";
 import iamArchitectureComponentsMarkdown from "./iamArchitectureComponentsLessonContent.mjs";
+import identityAccessManagementUsersGroupsRolesPermissionsMarkdown from "./identityAccessManagementUsersGroupsRolesPermissionsLessonContent.mjs";
 
 // EXPANDED COURSE LESSON BUILDER
 // ============================================
@@ -1804,6 +1805,12 @@ const iamArchitectureComponentsAuthoredDelivery = makeAuthoredMarkdownDelivery(
   iamArchitectureComponentsMarkdown,
   "identity-access-management-03-least-privilege",
   "A complete, four-part lesson on IAM architecture covering identity providers, authentication services, authorization engines, policy decision and enforcement points, repositories, directories, credentials, MFA, tokens, sessions, SSO, federation protocols, governance, auditing, practical IAM middleware, technical interview questions, and an enterprise IAM architecture project.",
+  {}
+);
+const identityAccessManagementUsersGroupsRolesPermissionsAuthoredDelivery = makeAuthoredMarkdownDelivery(
+  identityAccessManagementUsersGroupsRolesPermissionsMarkdown,
+  "identity-access-management-mastery-01-intermediate-patterns-and-composition",
+  "A complete, four-part lesson on users, groups, roles, and permissions covering access-control models, least privilege, separation of duties, privileged access management, Node.js, Express and MongoDB implementation, resource-level authorization, practical exercises, 50 interview questions, and a final RBAC project.",
   {}
 );
 const cybersecurityFundamentalsThreatsVulnerabilitiesRiskAuthoredDelivery = makeAuthoredMarkdownDelivery(
@@ -5569,6 +5576,17 @@ for (const lesson of lessons["identity-access-management"] || []) {
     lesson.description = "A complete, four-part lesson on IAM architecture covering core components, authentication, authorization, tokens, federation, governance, practical middleware, technical interview questions, and an enterprise IAM architecture project.";
     lesson.level = "Beginner";
     lesson.delivery = iamArchitectureComponentsAuthoredDelivery;
+    break;
+  }
+}
+
+// Replace the matching Users, Groups, Roles and Permissions placeholder in place.
+for (const lesson of lessons["identity-access-management"] || []) {
+  if (lesson.id === "identity-access-management-mastery-01-intermediate-patterns-and-composition") {
+    lesson.title = "Identity & Access Management: Users, Groups, Roles and Permissions";
+    lesson.description = "A complete, four-part practical IAM lesson covering user and group management, roles and permissions, access-control models, least privilege, privileged access, Express authorization middleware, resource-level security, exercises, interview questions, and a final RBAC project.";
+    lesson.level = "Beginner";
+    lesson.delivery = identityAccessManagementUsersGroupsRolesPermissionsAuthoredDelivery;
     break;
   }
 }
