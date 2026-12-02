@@ -113,6 +113,7 @@ import identityManagementFundamentalsMarkdown from "./identityManagementFundamen
 import iamArchitectureComponentsMarkdown from "./iamArchitectureComponentsLessonContent.mjs";
 import identityAccessManagementUsersGroupsRolesPermissionsMarkdown from "./identityAccessManagementUsersGroupsRolesPermissionsLessonContent.mjs";
 import webApplicationSecurityIntroductionMarkdown from "./webApplicationSecurityIntroductionLessonContent.mjs";
+import webApplicationSecurityArchitectureComponentsMarkdown from "./webApplicationSecurityArchitectureComponentsLessonContent.mjs";
 
 // EXPANDED COURSE LESSON BUILDER
 // ============================================
@@ -1818,6 +1819,12 @@ const webApplicationSecurityIntroductionAuthoredDelivery = makeAuthoredMarkdownD
   webApplicationSecurityIntroductionMarkdown,
   "web-application-security-01-input-validation-and-output-encoding",
   "A complete, four-part introduction to web application security covering web architecture and attack surfaces, the CIA triad, common vulnerabilities, OWASP, secure-by-design principles, authentication and session security, API and database protections, an Express marketplace lab, security testing, 50 interview questions, and a final application-hardening project.",
+  {}
+);
+const webApplicationSecurityArchitectureComponentsAuthoredDelivery = makeAuthoredMarkdownDelivery(
+  webApplicationSecurityArchitectureComponentsMarkdown,
+  "web-application-security-02-sessions-cookies-and-csrf",
+  "A complete, four-part lesson on web application architecture and security components covering client-server and multi-tier patterns, trust boundaries, monoliths and microservices, WAFs, reverse proxies, CDNs, API gateways, identity and data protections, secrets, SIEM, a practical secure architecture build, 50 interview questions, and a final enterprise design project.",
   {}
 );
 const cybersecurityFundamentalsThreatsVulnerabilitiesRiskAuthoredDelivery = makeAuthoredMarkdownDelivery(
@@ -5605,6 +5612,17 @@ for (const lesson of lessons["web-application-security"] || []) {
     lesson.description = "A complete, four-part practical introduction to web application security covering the attack surface, core security principles, common vulnerabilities, secure development controls, Node.js and Express defenses, testing, interview questions, and a marketplace security project.";
     lesson.level = "Beginner";
     lesson.delivery = webApplicationSecurityIntroductionAuthoredDelivery;
+    break;
+  }
+}
+
+// Replace the matching Web Application Architecture placeholder in place.
+for (const lesson of lessons["web-application-security"] || []) {
+  if (lesson.id === "web-application-security-02-sessions-cookies-and-csrf") {
+    lesson.title = "Web Application Security: Web Application Architecture and Security Components";
+    lesson.description = "A complete, four-part practical lesson on web application architecture, trust boundaries, security components, secure data and infrastructure, authentication and authorization layers, SIEM, and designing and testing a secure enterprise marketplace.";
+    lesson.level = "Beginner";
+    lesson.delivery = webApplicationSecurityArchitectureComponentsAuthoredDelivery;
     break;
   }
 }
