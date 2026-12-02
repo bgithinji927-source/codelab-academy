@@ -114,6 +114,7 @@ import iamArchitectureComponentsMarkdown from "./iamArchitectureComponentsLesson
 import identityAccessManagementUsersGroupsRolesPermissionsMarkdown from "./identityAccessManagementUsersGroupsRolesPermissionsLessonContent.mjs";
 import webApplicationSecurityIntroductionMarkdown from "./webApplicationSecurityIntroductionLessonContent.mjs";
 import webApplicationSecurityArchitectureComponentsMarkdown from "./webApplicationSecurityArchitectureComponentsLessonContent.mjs";
+import webApplicationSecurityHttpHttpsFundamentalsMarkdown from "./webApplicationSecurityHttpHttpsFundamentalsLessonContent.mjs";
 
 // EXPANDED COURSE LESSON BUILDER
 // ============================================
@@ -1825,6 +1826,12 @@ const webApplicationSecurityArchitectureComponentsAuthoredDelivery = makeAuthore
   webApplicationSecurityArchitectureComponentsMarkdown,
   "web-application-security-02-sessions-cookies-and-csrf",
   "A complete, four-part lesson on web application architecture and security components covering client-server and multi-tier patterns, trust boundaries, monoliths and microservices, WAFs, reverse proxies, CDNs, API gateways, identity and data protections, secrets, SIEM, a practical secure architecture build, 50 interview questions, and a final enterprise design project.",
+  {}
+);
+const webApplicationSecurityHttpHttpsFundamentalsAuthoredDelivery = makeAuthoredMarkdownDelivery(
+  webApplicationSecurityHttpHttpsFundamentalsMarkdown,
+  "web-application-security-03-secure-headers-and-dependencies",
+  "A complete, four-part practical lesson on HTTP and HTTPS security fundamentals covering request-response communication, TLS handshakes and certificates, network attacks, HSTS, cookies and security headers, browser and command-line inspection, secure Node.js HTTPS configuration, and a Firebox communication security audit project.",
   {}
 );
 const cybersecurityFundamentalsThreatsVulnerabilitiesRiskAuthoredDelivery = makeAuthoredMarkdownDelivery(
@@ -5623,6 +5630,17 @@ for (const lesson of lessons["web-application-security"] || []) {
     lesson.description = "A complete, four-part practical lesson on web application architecture, trust boundaries, security components, secure data and infrastructure, authentication and authorization layers, SIEM, and designing and testing a secure enterprise marketplace.";
     lesson.level = "Beginner";
     lesson.delivery = webApplicationSecurityArchitectureComponentsAuthoredDelivery;
+    break;
+  }
+}
+
+// Replace the matching HTTP and HTTPS security placeholder in place.
+for (const lesson of lessons["web-application-security"] || []) {
+  if (lesson.id === "web-application-security-03-secure-headers-and-dependencies") {
+    lesson.title = "Web Application Security: HTTP and HTTPS Security Fundamentals";
+    lesson.description = "A complete, four-part practical lesson on HTTP and HTTPS, TLS, certificates, secure cookies and headers, attack defenses, hands-on server configuration, and a communication security audit project.";
+    lesson.level = "Beginner";
+    lesson.delivery = webApplicationSecurityHttpHttpsFundamentalsAuthoredDelivery;
     break;
   }
 }
