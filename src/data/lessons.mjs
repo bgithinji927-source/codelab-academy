@@ -112,6 +112,7 @@ import identityAccessManagementIntroductionMarkdown from "./identityAccessManage
 import identityManagementFundamentalsMarkdown from "./identityManagementFundamentalsLessonContent.mjs";
 import iamArchitectureComponentsMarkdown from "./iamArchitectureComponentsLessonContent.mjs";
 import identityAccessManagementUsersGroupsRolesPermissionsMarkdown from "./identityAccessManagementUsersGroupsRolesPermissionsLessonContent.mjs";
+import webApplicationSecurityIntroductionMarkdown from "./webApplicationSecurityIntroductionLessonContent.mjs";
 
 // EXPANDED COURSE LESSON BUILDER
 // ============================================
@@ -1811,6 +1812,12 @@ const identityAccessManagementUsersGroupsRolesPermissionsAuthoredDelivery = make
   identityAccessManagementUsersGroupsRolesPermissionsMarkdown,
   "identity-access-management-mastery-01-intermediate-patterns-and-composition",
   "A complete, four-part lesson on users, groups, roles, and permissions covering access-control models, least privilege, separation of duties, privileged access management, Node.js, Express and MongoDB implementation, resource-level authorization, practical exercises, 50 interview questions, and a final RBAC project.",
+  {}
+);
+const webApplicationSecurityIntroductionAuthoredDelivery = makeAuthoredMarkdownDelivery(
+  webApplicationSecurityIntroductionMarkdown,
+  "web-application-security-01-input-validation-and-output-encoding",
+  "A complete, four-part introduction to web application security covering web architecture and attack surfaces, the CIA triad, common vulnerabilities, OWASP, secure-by-design principles, authentication and session security, API and database protections, an Express marketplace lab, security testing, 50 interview questions, and a final application-hardening project.",
   {}
 );
 const cybersecurityFundamentalsThreatsVulnerabilitiesRiskAuthoredDelivery = makeAuthoredMarkdownDelivery(
@@ -5587,6 +5594,17 @@ for (const lesson of lessons["identity-access-management"] || []) {
     lesson.description = "A complete, four-part practical IAM lesson covering user and group management, roles and permissions, access-control models, least privilege, privileged access, Express authorization middleware, resource-level security, exercises, interview questions, and a final RBAC project.";
     lesson.level = "Beginner";
     lesson.delivery = identityAccessManagementUsersGroupsRolesPermissionsAuthoredDelivery;
+    break;
+  }
+}
+
+// Replace the matching Web Application Security introduction placeholder in place.
+for (const lesson of lessons["web-application-security"] || []) {
+  if (lesson.id === "web-application-security-01-input-validation-and-output-encoding") {
+    lesson.title = "Web Application Security: Introduction to Web Application Security";
+    lesson.description = "A complete, four-part practical introduction to web application security covering the attack surface, core security principles, common vulnerabilities, secure development controls, Node.js and Express defenses, testing, interview questions, and a marketplace security project.";
+    lesson.level = "Beginner";
+    lesson.delivery = webApplicationSecurityIntroductionAuthoredDelivery;
     break;
   }
 }
