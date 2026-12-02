@@ -109,6 +109,7 @@ import cryptographyHistoryEvolutionMarkdown from "./cryptographyHistoryEvolution
 import cryptographyFundamentalsMarkdown from "./cryptographyFundamentalsLessonContent.mjs";
 import cryptographyPlaintextCiphertextMarkdown from "./cryptographyPlaintextCiphertextLessonContent.mjs";
 import identityAccessManagementIntroductionMarkdown from "./identityAccessManagementIntroductionLessonContent.mjs";
+import identityManagementFundamentalsMarkdown from "./identityManagementFundamentalsLessonContent.mjs";
 
 // EXPANDED COURSE LESSON BUILDER
 // ============================================
@@ -1790,6 +1791,12 @@ const identityAccessManagementIntroductionAuthoredDelivery = makeAuthoredMarkdow
   identityAccessManagementIntroductionMarkdown,
   "identity-access-management-01-authentication-and-factors",
   "A complete, four-part introduction to Identity and Access Management covering digital identities, identification, authentication, authorization, access control, least privilege, identity lifecycle management, IAM components, MFA, SSO, federation, OAuth, OIDC, SAML, RBAC, ABAC, directory services, cloud IAM, Zero Trust, practical Python implementation, technical interview questions, and a Firebox Enterprise IAM project.",
+  {}
+);
+const identityManagementFundamentalsAuthoredDelivery = makeAuthoredMarkdownDelivery(
+  identityManagementFundamentalsMarkdown,
+  "identity-access-management-02-authorization-and-rbac",
+  "A complete, four-part lesson on identity management covering digital identities and attributes, identity repositories and directories, provisioning, deprovisioning, joiner-mover-leaver processes, synchronization, identity governance, access reviews, privilege creep, segregation of duties, privileged identity management, SCIM, practical Python and database implementation, technical interview questions, and a Firebox Enterprise identity-management project.",
   {}
 );
 const cybersecurityFundamentalsThreatsVulnerabilitiesRiskAuthoredDelivery = makeAuthoredMarkdownDelivery(
@@ -5531,6 +5538,18 @@ for (const lesson of lessons["identity-access-management"] || []) {
     lesson.description = "A complete, four-part introduction to IAM covering digital identities, authentication, authorization, access control, lifecycle management, modern IAM technologies, practical implementation, technical interview questions, and a Firebox Enterprise IAM project.";
     lesson.level = "Beginner";
     lesson.delivery = identityAccessManagementIntroductionAuthoredDelivery;
+    break;
+  }
+}
+
+// Replace the matching second Identity & Access Management placeholder with
+// the supplied authored fundamentals lesson while preserving its stable identity, position, and URL key.
+for (const lesson of lessons["identity-access-management"] || []) {
+  if (lesson.id === "identity-access-management-02-authorization-and-rbac") {
+    lesson.title = "Identity & Access Management: Identity Management Fundamentals";
+    lesson.description = "A complete, four-part lesson on identity management covering digital identities, lifecycle processes, governance, practical Python and database implementation, technical interview questions, and a Firebox Enterprise identity-management project.";
+    lesson.level = "Beginner";
+    lesson.delivery = identityManagementFundamentalsAuthoredDelivery;
     break;
   }
 }
