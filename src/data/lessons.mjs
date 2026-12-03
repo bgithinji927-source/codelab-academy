@@ -116,6 +116,10 @@ import webApplicationSecurityIntroductionMarkdown from "./webApplicationSecurity
 import webApplicationSecurityArchitectureComponentsMarkdown from "./webApplicationSecurityArchitectureComponentsLessonContent.mjs";
 import webApplicationSecurityHttpHttpsFundamentalsMarkdown from "./webApplicationSecurityHttpHttpsFundamentalsLessonContent.mjs";
 import webApplicationSecurityBrowserServerCommunicationMarkdown from "./webApplicationSecurityBrowserServerCommunicationLessonContent.mjs";
+import aiFundamentalsAiAndMachineLearningConceptsMarkdown from "./aiFundamentalsAiAndMachineLearningConceptsLessonContent.mjs";
+import aiFundamentalsDataModelsRepresentationsMarkdown from "./aiFundamentalsDataModelsRepresentationsLessonContent.mjs";
+import aiFundamentalsTrainingInferenceMarkdown from "./aiFundamentalsTrainingInferenceLessonContent.mjs";
+import aiFundamentalsEvaluationLimitationsMarkdown from "./aiFundamentalsEvaluationLimitationsLessonContent.mjs";
 
 // EXPANDED COURSE LESSON BUILDER
 // ============================================
@@ -1679,6 +1683,30 @@ function makeAuthoredMarkdownDelivery(markdown, lessonId, intro, quizAnswers = {
     }),
   };
 }
+const aiFundamentalsAiAndMachineLearningConceptsAuthoredDelivery = makeAuthoredMarkdownDelivery(
+  aiFundamentalsAiAndMachineLearningConceptsMarkdown,
+  "ai-fundamentals-01-ai-and-machine-learning-concepts",
+  "A complete, four-part introduction to artificial intelligence and machine learning, distinguishing AI, machine learning, deep learning, and generative AI while exploring learning approaches, real-world tasks, responsible use, and a practical AI problem-framing project.",
+  {}
+);
+const aiFundamentalsDataModelsRepresentationsAuthoredDelivery = makeAuthoredMarkdownDelivery(
+  aiFundamentalsDataModelsRepresentationsMarkdown,
+  "ai-fundamentals-02-data-models-and-representations",
+  "A practical four-part lesson on how data becomes useful to AI systems, covering data types and modalities, features and labels, quality and preparation, representative sampling, leakage, privacy, bias, and model representations including embeddings.",
+  {}
+);
+const aiFundamentalsTrainingInferenceAuthoredDelivery = makeAuthoredMarkdownDelivery(
+  aiFundamentalsTrainingInferenceMarkdown,
+  "ai-fundamentals-03-training-and-inference",
+  "A beginner-friendly four-part guide to model training and inference, explaining learning setups, parameters and loss, optimization, validation, generalization, overfitting, deployment, operational tradeoffs, and a hands-on learning workflow.",
+  {}
+);
+const aiFundamentalsEvaluationLimitationsAuthoredDelivery = makeAuthoredMarkdownDelivery(
+  aiFundamentalsEvaluationLimitationsMarkdown,
+  "ai-fundamentals-04-evaluation-and-limitations",
+  "A four-part practical lesson on evaluating AI systems responsibly, choosing baselines and metrics, avoiding leakage, assessing classification, regression and generative outputs, understanding limitations, and planning safeguards and monitoring.",
+  {}
+);
 const htmlIntroductionAuthoredDelivery = makeAuthoredMarkdownDelivery(
   htmlIntroductionMarkdown,
   "html-01-web-foundations",
@@ -5660,6 +5688,31 @@ for (const lesson of lessons["web-application-security"] || []) {
     lesson.level = "Beginner";
     lesson.delivery = webApplicationSecurityBrowserServerCommunicationAuthoredDelivery;
     break;
+  }
+}
+
+// Replace the first four AI Fundamentals placeholders in place.
+for (const lesson of lessons["ai-fundamentals"] || []) {
+  if (lesson.id === "ai-fundamentals-01-ai-and-machine-learning-concepts") {
+    lesson.title = "AI Fundamentals: AI and Machine Learning Concepts";
+    lesson.description = "A four-part beginner lesson introducing AI, machine learning, deep learning and generative AI, common learning approaches and tasks, responsible AI thinking, and a practical problem-framing project.";
+    lesson.level = "Beginner";
+    lesson.delivery = aiFundamentalsAiAndMachineLearningConceptsAuthoredDelivery;
+  } else if (lesson.id === "ai-fundamentals-02-data-models-and-representations") {
+    lesson.title = "AI Fundamentals: Data, Models, and Representations";
+    lesson.description = "Learn how AI systems represent data and examples through features, labels, careful preparation, representative sampling, quality checks, privacy and bias awareness, and model representations.";
+    lesson.level = "Beginner";
+    lesson.delivery = aiFundamentalsDataModelsRepresentationsAuthoredDelivery;
+  } else if (lesson.id === "ai-fundamentals-03-training-and-inference") {
+    lesson.title = "AI Fundamentals: Training and Inference";
+    lesson.description = "Understand how models learn from data, how training differs from inference, and how validation, generalization, optimization, overfitting, deployment and monitoring fit together.";
+    lesson.level = "Beginner";
+    lesson.delivery = aiFundamentalsTrainingInferenceAuthoredDelivery;
+  } else if (lesson.id === "ai-fundamentals-04-evaluation-and-limitations") {
+    lesson.title = "AI Fundamentals: Evaluation and Limitations";
+    lesson.description = "A hands-on introduction to AI evaluation, baselines and metrics, realistic test design, generative-system quality, common model limitations, mitigation, human review and responsible monitoring.";
+    lesson.level = "Beginner";
+    lesson.delivery = aiFundamentalsEvaluationLimitationsAuthoredDelivery;
   }
 }
 
