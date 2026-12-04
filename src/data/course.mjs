@@ -1082,7 +1082,10 @@ const consolidatedCategories = new Set([
 const consolidatedByCategory = new Map();
 courseConsolidation.courses.forEach((course) => {
   const categoryCourses = consolidatedByCategory.get(course.category) || [];
-  categoryCourses.push(course);
+  categoryCourses.push({
+    ...course,
+    lessons: Array.isArray(course.lessons) ? course.lessons.length : Number(course.lessons) || 0,
+  });
   consolidatedByCategory.set(course.category, categoryCourses);
 });
 const emittedCategories = new Set();
