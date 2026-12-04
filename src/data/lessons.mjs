@@ -117,6 +117,7 @@ import webApplicationSecurityIntroductionMarkdown from "./webApplicationSecurity
 import webApplicationSecurityArchitectureComponentsMarkdown from "./webApplicationSecurityArchitectureComponentsLessonContent.mjs";
 import webApplicationSecurityHttpHttpsFundamentalsMarkdown from "./webApplicationSecurityHttpHttpsFundamentalsLessonContent.mjs";
 import webApplicationSecurityBrowserServerCommunicationMarkdown from "./webApplicationSecurityBrowserServerCommunicationLessonContent.mjs";
+import webApplicationSecurityFrontendBackendSecurityMarkdown from "./webApplicationSecurityFrontendBackendSecurityLessonContent.mjs";
 import aiFundamentalsAiAndMachineLearningConceptsMarkdown from "./aiFundamentalsAiAndMachineLearningConceptsLessonContent.mjs";
 import aiFundamentalsDataModelsRepresentationsMarkdown from "./aiFundamentalsDataModelsRepresentationsLessonContent.mjs";
 import aiFundamentalsTrainingInferenceMarkdown from "./aiFundamentalsTrainingInferenceLessonContent.mjs";
@@ -1868,6 +1869,12 @@ const webApplicationSecurityBrowserServerCommunicationAuthoredDelivery = makeAut
   webApplicationSecurityBrowserServerCommunicationMarkdown,
   "web-application-security-04-threat-modeling-and-testing",
   "A complete, four-part practical lesson tracing browser–server communication from URLs, DNS, IP networking, TCP/QUIC and TLS through HTTP requests, proxies, APIs, databases, browser rendering and security troubleshooting, with an Express implementation, interview assessment and monitoring project.",
+  {}
+);
+const webApplicationSecurityFrontendBackendSecurityAuthoredDelivery = makeAuthoredMarkdownDelivery(
+  webApplicationSecurityFrontendBackendSecurityMarkdown,
+  "web-application-security-mastery-01-intermediate-patterns-and-composition",
+  "A complete, four-part lesson comparing frontend and backend security, mapping web application attack surfaces, and covering Zero Trust, XSS, CSRF, browser storage, access control, injection, SSRF, authentication, secure uploads, Express and MongoDB defenses, security testing, 50 interview questions, and a secure marketplace project.",
   {}
 );
 const cybersecurityFundamentalsThreatsVulnerabilitiesRiskAuthoredDelivery = makeAuthoredMarkdownDelivery(
@@ -5688,6 +5695,17 @@ for (const lesson of lessons["web-application-security"] || []) {
     lesson.description = "A complete, four-part practical lesson on the browser–server request journey, DNS and networking, TLS and HTTP, reverse proxies, APIs, CORS, sessions, databases, caching, browser rendering, secure implementation, troubleshooting, and communication monitoring.";
     lesson.level = "Beginner";
     lesson.delivery = webApplicationSecurityBrowserServerCommunicationAuthoredDelivery;
+    break;
+  }
+}
+
+// Replace the matching Frontend and Backend Security placeholder in place.
+for (const lesson of lessons["web-application-security"] || []) {
+  if (lesson.id === "web-application-security-mastery-01-intermediate-patterns-and-composition") {
+    lesson.title = "Web Application Security: Frontend and Backend Security";
+    lesson.description = "A complete, four-part practical lesson on frontend and backend security covering attack surfaces, Zero Trust, XSS, CSRF, access control, injection, SSRF, authentication, secure Express and MongoDB implementation, security testing, 50 interview Q&As, and a secure marketplace project.";
+    lesson.level = "Beginner";
+    lesson.delivery = webApplicationSecurityFrontendBackendSecurityAuthoredDelivery;
     break;
   }
 }
