@@ -124,6 +124,7 @@ import apiSecurityValidationRateLimitsMarkdown from "./apiSecurityValidationRate
 import apiSecurityLoggingVersioningMarkdown from "./apiSecurityLoggingVersioningLessonContent.mjs";
 import apiSecurityIntermediatePatternsCompositionMarkdown from "./apiSecurityIntermediatePatternsCompositionLessonContent.mjs";
 import owaspTop10UnderstandingCommonApplicationRisksMarkdown from "./owaspTop10UnderstandingCommonApplicationRisksLessonContent.mjs";
+import owaspTop10BrokenAccessControlMarkdown from "./owaspTop10BrokenAccessControlLessonContent.mjs";
 import aiFundamentalsAiAndMachineLearningConceptsMarkdown from "./aiFundamentalsAiAndMachineLearningConceptsLessonContent.mjs";
 import aiFundamentalsDataModelsRepresentationsMarkdown from "./aiFundamentalsDataModelsRepresentationsLessonContent.mjs";
 import aiFundamentalsTrainingInferenceMarkdown from "./aiFundamentalsTrainingInferenceLessonContent.mjs";
@@ -1917,6 +1918,12 @@ const owaspTop10UnderstandingCommonApplicationRisksAuthoredDelivery = makeAuthor
   owaspTop10UnderstandingCommonApplicationRisksMarkdown,
   "owasp-top-10-01-understanding-common-application-risks",
   "A four-part lesson introducing the OWASP Top 10:2025, explaining common application risks and all ten risk categories, and guiding a practical security assessment with Node.js, Express, and MongoDB. Includes interview questions, a marketplace security project, and a completion checklist.",
+  {}
+);
+const owaspTop10BrokenAccessControlAuthoredDelivery = makeAuthoredMarkdownDelivery(
+  owaspTop10BrokenAccessControlMarkdown,
+  "owasp-top-10-02-broken-access-control",
+  "A four-part lesson on broken access control, authentication versus authorization, IDOR and BOLA, privilege escalation, permission models, least privilege, object and tenant-level checks, and secure implementation and testing. Includes practical assessment, interview questions, and a security project.",
   {}
 );
 const cybersecurityFundamentalsThreatsVulnerabilitiesRiskAuthoredDelivery = makeAuthoredMarkdownDelivery(
@@ -5808,6 +5815,16 @@ for (const lesson of lessons["owasp-top-10"] || []) {
     lesson.title = "OWASP Top 10: Understanding Common Application Risks";
     lesson.description = "A four-part lesson introducing the OWASP Top 10:2025, explaining common application risks and all ten risk categories, and guiding a practical security assessment with Node.js, Express, and MongoDB. Includes interview questions, a marketplace security project, and a completion checklist.";
     lesson.delivery = owaspTop10UnderstandingCommonApplicationRisksAuthoredDelivery;
+    break;
+  }
+}
+
+// Replace the Broken Access Control placeholder in place.
+for (const lesson of lessons["owasp-top-10"] || []) {
+  if (lesson.id === "owasp-top-10-02-broken-access-control") {
+    lesson.title = "OWASP Top 10: Broken Access Control";
+    lesson.description = "A four-part lesson on broken access control, authentication versus authorization, IDOR and BOLA, privilege escalation, permission models, least privilege, object and tenant-level checks, and secure implementation and testing. Includes practical assessment, interview questions, and a security project.";
+    lesson.delivery = owaspTop10BrokenAccessControlAuthoredDelivery;
     break;
   }
 }
