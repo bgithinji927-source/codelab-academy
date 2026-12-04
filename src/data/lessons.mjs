@@ -126,6 +126,7 @@ import apiSecurityIntermediatePatternsCompositionMarkdown from "./apiSecurityInt
 import owaspTop10UnderstandingCommonApplicationRisksMarkdown from "./owaspTop10UnderstandingCommonApplicationRisksLessonContent.mjs";
 import owaspTop10BrokenAccessControlMarkdown from "./owaspTop10BrokenAccessControlLessonContent.mjs";
 import owaspTop10InjectionUnsafeInputMarkdown from "./owaspTop10InjectionUnsafeInputLessonContent.mjs";
+import owaspTop10MisconfigurationVulnerableComponentsMarkdown from "./owaspTop10MisconfigurationVulnerableComponentsLessonContent.mjs";
 import aiFundamentalsAiAndMachineLearningConceptsMarkdown from "./aiFundamentalsAiAndMachineLearningConceptsLessonContent.mjs";
 import aiFundamentalsDataModelsRepresentationsMarkdown from "./aiFundamentalsDataModelsRepresentationsLessonContent.mjs";
 import aiFundamentalsTrainingInferenceMarkdown from "./aiFundamentalsTrainingInferenceLessonContent.mjs";
@@ -1931,6 +1932,12 @@ const owaspTop10InjectionUnsafeInputAuthoredDelivery = makeAuthoredMarkdownDeliv
   owaspTop10InjectionUnsafeInputMarkdown,
   "owasp-top-10-03-injection-and-unsafe-input",
   "A four-part practical lesson on handling untrusted input safely and preventing SQL, NoSQL, command, LDAP, XPath, template, and browser-based injection. Covers validation, sanitization, encoding, secure data processing, and building and testing an injection-resistant Node.js API, with practical work and interview assessment.",
+  {}
+);
+const owaspTop10MisconfigurationVulnerableComponentsAuthoredDelivery = makeAuthoredMarkdownDelivery(
+  owaspTop10MisconfigurationVulnerableComponentsMarkdown.replace(/\n# PART 4 OF 4 — LESSON COMPLETE\s*$/, "\n**PART 4 OF 4 — LESSON COMPLETE**"),
+  "owasp-top-10-04-misconfiguration-and-vulnerable-components",
+  "A four-part practical lesson on security misconfiguration and vulnerable components, covering insecure defaults, exposed services and data, deployment and cloud configuration, vulnerable dependencies, secure configuration, dependency review and updates, and practical security assessment.",
   {}
 );
 const cybersecurityFundamentalsThreatsVulnerabilitiesRiskAuthoredDelivery = makeAuthoredMarkdownDelivery(
@@ -5842,6 +5849,16 @@ for (const lesson of lessons["owasp-top-10"] || []) {
     lesson.title = "OWASP Top 10: Injection and Unsafe Input";
     lesson.description = "A four-part practical lesson on handling untrusted input safely and preventing SQL, NoSQL, command, LDAP, XPath, template, and browser-based injection. Covers validation, sanitization, encoding, secure data processing, and building and testing an injection-resistant Node.js API, with practical work and interview assessment.";
     lesson.delivery = owaspTop10InjectionUnsafeInputAuthoredDelivery;
+    break;
+  }
+}
+
+// Replace the Misconfiguration and Vulnerable Components placeholder in place.
+for (const lesson of lessons["owasp-top-10"] || []) {
+  if (lesson.id === "owasp-top-10-04-misconfiguration-and-vulnerable-components") {
+    lesson.title = "OWASP Top 10: Misconfiguration and Vulnerable Components";
+    lesson.description = "A four-part practical lesson on security misconfiguration and vulnerable components, covering insecure defaults, exposed services and data, deployment and cloud configuration, vulnerable dependencies, secure configuration, dependency review and updates, and practical security assessment.";
+    lesson.delivery = owaspTop10MisconfigurationVulnerableComponentsAuthoredDelivery;
     break;
   }
 }
