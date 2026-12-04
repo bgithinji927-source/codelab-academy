@@ -122,6 +122,7 @@ import apiSecurityAuthenticationTokensMarkdown from "./apiSecurityAuthentication
 import apiSecurityObjectLevelAuthorizationMarkdown from "./apiSecurityObjectLevelAuthorizationLessonContent.mjs";
 import apiSecurityValidationRateLimitsMarkdown from "./apiSecurityValidationRateLimitsLessonContent.mjs";
 import apiSecurityLoggingVersioningMarkdown from "./apiSecurityLoggingVersioningLessonContent.mjs";
+import apiSecurityIntermediatePatternsCompositionMarkdown from "./apiSecurityIntermediatePatternsCompositionLessonContent.mjs";
 import aiFundamentalsAiAndMachineLearningConceptsMarkdown from "./aiFundamentalsAiAndMachineLearningConceptsLessonContent.mjs";
 import aiFundamentalsDataModelsRepresentationsMarkdown from "./aiFundamentalsDataModelsRepresentationsLessonContent.mjs";
 import aiFundamentalsTrainingInferenceMarkdown from "./aiFundamentalsTrainingInferenceLessonContent.mjs";
@@ -1903,6 +1904,12 @@ const apiSecurityLoggingVersioningAuthoredDelivery = makeAuthoredMarkdownDeliver
   apiSecurityLoggingVersioningMarkdown,
   "api-security-04-api-logging-and-versioning",
   "A four-part practical lesson covering structured application and audit logs, request/correlation IDs, secure redaction, log injection and retention, centralized monitoring, API versioning strategies, compatibility, deprecation and sunset policies, a Node.js/Express/Winston/Morgan project, testing, interview questions, and a versioned marketplace API.",
+  {}
+);
+const apiSecurityIntermediatePatternsCompositionAuthoredDelivery = makeAuthoredMarkdownDelivery(
+  apiSecurityIntermediatePatternsCompositionMarkdown,
+  "api-security-mastery-01-intermediate-patterns-and-composition",
+  "A four-part practical lesson on API architecture and composition, middleware ordering, separation of concerns, controllers, services, repositories, dependency injection, gateways, idempotency, retries, circuit breakers, caching, queues, event-driven patterns, and a production-style marketplace API project.",
   {}
 );
 const cybersecurityFundamentalsThreatsVulnerabilitiesRiskAuthoredDelivery = makeAuthoredMarkdownDelivery(
@@ -5774,6 +5781,16 @@ for (const lesson of lessons["api-security"] || []) {
     lesson.title = "API Security: API Logging and Versioning";
     lesson.description = "A four-part practical lesson on structured application and audit logging, request IDs, redacting sensitive data, log injection and retention, centralized monitoring, API versioning, backward compatibility, deprecation, Express implementation, testing, interview Q&As, and a versioned marketplace API project.";
     lesson.delivery = apiSecurityLoggingVersioningAuthoredDelivery;
+    break;
+  }
+}
+
+// Replace the Intermediate Patterns and Composition placeholder in place.
+for (const lesson of lessons["api-security"] || []) {
+  if (lesson.id === "api-security-mastery-01-intermediate-patterns-and-composition") {
+    lesson.title = "API Security: Intermediate Patterns and Composition";
+    lesson.description = "A four-part practical lesson on API architecture and composition, middleware ordering, separation of concerns, controllers, services, repositories, dependency injection, gateways, idempotency, retries, circuit breakers, caching, queues, event-driven patterns, and a production-style marketplace API project.";
+    lesson.delivery = apiSecurityIntermediatePatternsCompositionAuthoredDelivery;
     break;
   }
 }
