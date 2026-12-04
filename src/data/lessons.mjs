@@ -118,6 +118,7 @@ import webApplicationSecurityArchitectureComponentsMarkdown from "./webApplicati
 import webApplicationSecurityHttpHttpsFundamentalsMarkdown from "./webApplicationSecurityHttpHttpsFundamentalsLessonContent.mjs";
 import webApplicationSecurityBrowserServerCommunicationMarkdown from "./webApplicationSecurityBrowserServerCommunicationLessonContent.mjs";
 import webApplicationSecurityFrontendBackendSecurityMarkdown from "./webApplicationSecurityFrontendBackendSecurityLessonContent.mjs";
+import apiSecurityAuthenticationTokensMarkdown from "./apiSecurityAuthenticationTokensLessonContent.mjs";
 import aiFundamentalsAiAndMachineLearningConceptsMarkdown from "./aiFundamentalsAiAndMachineLearningConceptsLessonContent.mjs";
 import aiFundamentalsDataModelsRepresentationsMarkdown from "./aiFundamentalsDataModelsRepresentationsLessonContent.mjs";
 import aiFundamentalsTrainingInferenceMarkdown from "./aiFundamentalsTrainingInferenceLessonContent.mjs";
@@ -1875,6 +1876,12 @@ const webApplicationSecurityFrontendBackendSecurityAuthoredDelivery = makeAuthor
   webApplicationSecurityFrontendBackendSecurityMarkdown,
   "web-application-security-mastery-01-intermediate-patterns-and-composition",
   "A complete, four-part lesson comparing frontend and backend security, mapping web application attack surfaces, and covering Zero Trust, XSS, CSRF, browser storage, access control, injection, SSRF, authentication, secure uploads, Express and MongoDB defenses, security testing, 50 interview questions, and a secure marketplace project.",
+  {}
+);
+const apiSecurityAuthenticationTokensAuthoredDelivery = makeAuthoredMarkdownDelivery(
+  apiSecurityAuthenticationTokensMarkdown,
+  "api-security-01-api-authentication-and-tokens",
+  "A four-part lesson on API authentication and tokens, distinguishing authentication from authorization and covering API keys, bearer tokens, JWT validation, OAuth 2.0 and OpenID Connect, secure token storage, theft, replay and revocation. Includes a Node.js/Express implementation, testing challenges, interview answers, real-world scenarios, and a secure marketplace project.",
   {}
 );
 const cybersecurityFundamentalsThreatsVulnerabilitiesRiskAuthoredDelivery = makeAuthoredMarkdownDelivery(
@@ -5706,6 +5713,16 @@ for (const lesson of lessons["web-application-security"] || []) {
     lesson.description = "A complete, four-part practical lesson on frontend and backend security covering attack surfaces, Zero Trust, XSS, CSRF, access control, injection, SSRF, authentication, secure Express and MongoDB implementation, security testing, 50 interview Q&As, and a secure marketplace project.";
     lesson.level = "Beginner";
     lesson.delivery = webApplicationSecurityFrontendBackendSecurityAuthoredDelivery;
+    break;
+  }
+}
+
+// Replace the API Authentication and Tokens placeholder in place.
+for (const lesson of lessons["api-security"] || []) {
+  if (lesson.id === "api-security-01-api-authentication-and-tokens") {
+    lesson.title = "API Security: API Authentication and Tokens";
+    lesson.description = "A four-part lesson on API authentication and tokens, covering authentication versus authorization, API keys, bearer tokens, JWT validation, OAuth and OpenID Connect, token storage and revocation, secure Express implementation, testing, interview Q&As, real-world scenarios, and a marketplace project.";
+    lesson.delivery = apiSecurityAuthenticationTokensAuthoredDelivery;
     break;
   }
 }
