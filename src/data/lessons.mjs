@@ -4708,6 +4708,98 @@ const webApplicationSecurityLessonTitles = [
   "Web Application Penetration Testing and Vulnerability Assessment",
   "Secure Web Application Projects, Security Auditing and Final Assessment",
 ];
+const ethicalHackingLessonPlan = [
+  { title: "Introduction to Ethical Hacking", summary: "Explain the purpose, roles, boundaries, and defensive value of authorized security testing." },
+  { title: "Hacking Concepts, Types and Terminologies", summary: "Distinguish assets, threats, vulnerabilities, exploits, impact, risk, scope, and evidence in a controlled assessment." },
+  { title: "Ethical Hacking Laws, Ethics and Legal Authorization", summary: "Translate legal and ethical duties into written authorization, named targets, time windows, data limits, stop conditions, and responsible disclosure." },
+  { title: "Penetration Testing Methodologies and Frameworks", summary: "Compare repeatable assessment methods and frameworks at a high level and select a proportionate approach for the engagement goals." },
+  { title: "Setting Up an Ethical Hacking Laboratory", summary: "Build an isolated lab with snapshots, host-only networking, synthetic data, and intentionally vulnerable targets, then verify containment before practice." },
+  { title: "Linux Fundamentals for Ethical Hackers", summary: "Use Linux navigation, files, permissions, processes, packages, and logs as an ethical tester without changing systems outside scope." },
+  { title: "Introduction to Reconnaissance and Information Gathering", summary: "Plan reconnaissance around the authorized objective, source limits, collection minimization, and verification of observations." },
+  { title: "Passive and Active Information Gathering", summary: "Compare lower-impact passive collection with active checks, documenting permission, rate, risk, and collected data." },
+  { title: "OSINT and Digital Footprint Investigation", summary: "Use public sources responsibly, assess source reliability, limit personal data, and record provenance and confidence." },
+  { title: "Domain, DNS and WHOIS Reconnaissance", summary: "Interpret domain registration, DNS records, and WHOIS or RDAP data to map an approved domain footprint while noting uncertainty and privacy." },
+  { title: "IP Address Intelligence and Subdomain Enumeration", summary: "Map approved address ranges and subdomains using permitted sources and methods, validate ownership, and avoid third-party assets." },
+  { title: "Introduction to Network Scanning and Host Discovery", summary: "Explain safe scanning prerequisites and host discovery, including scope, network impact, and clear stop conditions." },
+  { title: "Port Scanning Techniques and Service Detection", summary: "Interpret port states and service banners from permitted scans, use conservative settings, and validate results." },
+  { title: "Operating System Fingerprinting and Network Enumeration", summary: "Use service metadata and observable behavior to form operating-system hypotheses, documenting confidence and limitations." },
+  { title: "Nmap for Ethical Hacking", summary: "Plan a conservative Nmap workflow for an isolated target or approved scope, record scan choices, and interpret output defensively." },
+  { title: "Vulnerability Scanning and Assessment", summary: "Plan scans safely, triage findings for confidence and severity, validate non-destructively, and prioritize fixes." },
+  { title: "Introduction to Exploitation and Vulnerability Analysis", summary: "Differentiate a vulnerability from an exploit and evaluate prerequisites, impact, reliability, and safe validation boundaries." },
+  { title: "Understanding CVEs, CWE and CVSS", summary: "Relate CVE identifiers to CWE weakness classes and interpret CVSS vectors and context without treating a score as risk on its own." },
+  { title: "Metasploit Framework Fundamentals", summary: "Understand Metasploit components and workflow conceptually, using only isolated training targets and documenting module selection and cleanup." },
+  { title: "Exploiting Common Network Services", summary: "Study common service weaknesses in a deliberately vulnerable lab, verify impact minimally, and connect findings to secure configuration and patching." },
+  { title: "Password Security and Authentication Attacks", summary: "Assess password and authentication controls using synthetic accounts, focusing on MFA, rate limits, lockout, password storage, and monitoring." },
+  { title: "Password Auditing with John the Ripper and Hashcat", summary: "Use John the Ripper and Hashcat only for approved audits of synthetic or explicitly authorized hashes, protect the material, and report defensive improvements." },
+  { title: "Privilege Escalation in Linux and Windows", summary: "Recognize Linux and Windows privilege-boundary weaknesses in an isolated lab, trace root causes, and prioritize least-privilege remediation." },
+  { title: "Introduction to Web and API Penetration Testing", summary: "Map web and API components, request flows, trust boundaries, and test scope before evaluating controls in a test application." },
+  { title: "SQL Injection and Cross-Site Scripting (XSS)", summary: "Understand SQL injection and XSS causes and impacts in safe test applications, focusing on parameterized queries, validation, and context-aware encoding." },
+  { title: "Authentication and Session Security Testing", summary: "Evaluate login, recovery, MFA, session lifecycle, cookie protections, and logout behavior without testing real user accounts." },
+  { title: "API Security Testing and Common Vulnerabilities", summary: "Check API authorization, object-level access, input validation, rate limits, error handling, and documentation using an owned test service." },
+  { title: "File Upload and Directory Traversal Vulnerabilities", summary: "Assess upload validation, storage isolation, path normalization, and access controls in a disposable lab, then recommend safe remediation." },
+  { title: "Burp Suite and OWASP ZAP", summary: "Use Burp Suite and OWASP ZAP as controlled proxies or scanners on local or explicitly authorized targets, inspect requests, and verify findings carefully." },
+  { title: "Wireless Network Security Fundamentals and Wi-Fi Protocols", summary: "Describe wireless network components and Wi-Fi protocol security properties, including authentication, encryption, and configuration trade-offs." },
+  { title: "Wireless Network Security Auditing", summary: "Audit wireless configurations only on networks with explicit permission or in an isolated lab; assess encryption, access controls, and monitoring without disrupting users." },
+  { title: "Network Traffic Analysis with Wireshark", summary: "Analyze supplied or lab-generated packet captures in Wireshark, filter traffic, identify protocol behavior, and protect sensitive payload data." },
+  // Module 7: Post-Exploitation and Security Reporting
+  { title: "Post-Exploitation Fundamentals", summary: "Bound post-exploitation validation to the approved objective, confirm only necessary impact, minimize data access, and stop when objectives are met." },
+  { title: "Persistence Risks, Detection and Cleanup", summary: "Explain persistence as a risk from a defender perspective and identify detection and cleanup requirements without deploying persistence on real systems." },
+  { title: "Security Assessment Reporting, Evidence and Remediation", summary: "Produce clear, reproducible findings with minimal necessary evidence, impact, root cause, remediation, limitations, and retest guidance." },
+  { title: "Final Ethical Hacking Project and Practical Examination", summary: "Complete an end-to-end authorized lab assessment, deliver an evidence-based report and remediation plan, and demonstrate ethical decision-making in review." },
+];
+
+// Replace the Ethical Hacking placeholders in place. The title plan is positional
+// so lesson IDs, URLs, progress keys, course order, and access behavior stay intact.
+if ((lessons["ethical-hacking-basics"]?.length ?? 0) !== ethicalHackingLessonPlan.length) {
+  throw new Error(`Expected ${ethicalHackingLessonPlan.length} Ethical Hacking lessons, found ${lessons["ethical-hacking-basics"]?.length ?? 0}`);
+}
+for (const [index, plan] of ethicalHackingLessonPlan.entries()) {
+  const lesson = lessons["ethical-hacking-basics"][index];
+  const practiceTask = `In an isolated, intentionally vulnerable or synthetic lab, create a bounded practice activity for ${plan.title.toLowerCase()}. Record the scope, expected behavior, minimum necessary evidence, defensive significance, and one remediation; stop at the agreed objective. Never test systems, accounts, networks, or data without written authorization.`;
+  lesson.title = plan.title;
+  lesson.description = `${plan.summary} Practice only within explicit written authorization, the agreed scope, and an isolated training environment.`;
+  lesson.objectives = [
+    `Explain ${plan.title.toLowerCase()} and its key terminology.`,
+    `Describe how ${plan.title.toLowerCase()} fits into a scoped security assessment and supports defense.`,
+    "Apply the concept to synthetic data or an intentionally vulnerable lab target.",
+    "Record reproducible evidence while avoiding unnecessary sensitive data.",
+    "Identify a relevant defensive control, remediation, or cleanup step.",
+  ];
+  lesson.challenge = practiceTask;
+  lesson.quizQuestion = `Which statement best describes ${plan.title}?`;
+  lesson.quizOptions = [
+    plan.summary,
+    "It authorizes testing any public system that is technically reachable.",
+    "It proves a system is secure without validation or evidence.",
+    "It requires collecting all available user data to maximize findings.",
+  ];
+  lesson.quizAnswer = plan.summary;
+  lesson.sections = [
+    {
+      type: "explanation",
+      title: `Core concepts: ${plan.title}`,
+      content: `${plan.summary}\n\nEthical security work begins with written authorization, a clearly bounded scope, agreed safety limits, and respect for privacy. Use the least intrusive method that can answer the assessment question.`,
+    },
+    {
+      type: "deepDive",
+      title: "Scope, risk, and defensive context",
+      content: `Relate ${plan.title.toLowerCase()} to the approved objective, prerequisites, likely operational impact, and defender response. Record assumptions and uncertainty, stop if the activity leaves scope or risks disruption, and connect every observation to a practical mitigation.`,
+    },
+    {
+      type: "example",
+      title: `Guided lab activity: ${plan.title}`,
+      content: `Use a local, intentionally vulnerable training target or synthetic data to examine the lesson topic. Before starting, verify isolation and scope; observe only the minimum behavior needed; then compare the observation with the relevant defensive control.`,
+    },
+    {
+      type: "challenge",
+      title: `Practical task: ${plan.title}`,
+      instructions: practiceTask,
+    },
+  ];
+  // The shared four-part delivery builder runs below; clear any stale delivery first.
+  lesson.delivery = undefined;
+}
+
 // Apply the requested beginner-level Networking for Cybersecurity catalog in place.
 // Preserve every existing lesson ID, position, URL, progress key, and delivery.
 for (const [index, title] of networkingCybersecurityBeginnerTitles.entries()) {
