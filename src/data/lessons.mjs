@@ -127,6 +127,7 @@ import owaspTop10UnderstandingCommonApplicationRisksMarkdown from "./owaspTop10U
 import owaspTop10BrokenAccessControlMarkdown from "./owaspTop10BrokenAccessControlLessonContent.mjs";
 import owaspTop10InjectionUnsafeInputMarkdown from "./owaspTop10InjectionUnsafeInputLessonContent.mjs";
 import owaspTop10MisconfigurationVulnerableComponentsMarkdown from "./owaspTop10MisconfigurationVulnerableComponentsLessonContent.mjs";
+import owaspTop10IntermediatePatternsCompositionMarkdown from "./owaspTop10IntermediatePatternsCompositionLessonContent.mjs";
 import aiFundamentalsAiAndMachineLearningConceptsMarkdown from "./aiFundamentalsAiAndMachineLearningConceptsLessonContent.mjs";
 import aiFundamentalsDataModelsRepresentationsMarkdown from "./aiFundamentalsDataModelsRepresentationsLessonContent.mjs";
 import aiFundamentalsTrainingInferenceMarkdown from "./aiFundamentalsTrainingInferenceLessonContent.mjs";
@@ -1938,6 +1939,12 @@ const owaspTop10MisconfigurationVulnerableComponentsAuthoredDelivery = makeAutho
   owaspTop10MisconfigurationVulnerableComponentsMarkdown.replace(/\n# PART 4 OF 4 — LESSON COMPLETE\s*$/, "\n**PART 4 OF 4 — LESSON COMPLETE**"),
   "owasp-top-10-04-misconfiguration-and-vulnerable-components",
   "A four-part practical lesson on security misconfiguration and vulnerable components, covering insecure defaults, exposed services and data, deployment and cloud configuration, vulnerable dependencies, secure configuration, dependency review and updates, and practical security assessment.",
+  {}
+);
+const owaspTop10IntermediatePatternsCompositionAuthoredDelivery = makeAuthoredMarkdownDelivery(
+  owaspTop10IntermediatePatternsCompositionMarkdown.replace(/\n# PART 4 OF 4 — LESSON COMPLETE\s*$/, "\n**PART 4 OF 4 — LESSON COMPLETE**"),
+  "owasp-top-10-mastery-01-intermediate-patterns-and-composition",
+  "A four-part lesson on composing OWASP Top 10 controls into layered security architecture, with practical implementation, testing, assessment, and a secure multi-seller marketplace API project.",
   {}
 );
 const cybersecurityFundamentalsThreatsVulnerabilitiesRiskAuthoredDelivery = makeAuthoredMarkdownDelivery(
@@ -5859,6 +5866,16 @@ for (const lesson of lessons["owasp-top-10"] || []) {
     lesson.title = "OWASP Top 10: Misconfiguration and Vulnerable Components";
     lesson.description = "A four-part practical lesson on security misconfiguration and vulnerable components, covering insecure defaults, exposed services and data, deployment and cloud configuration, vulnerable dependencies, secure configuration, dependency review and updates, and practical security assessment.";
     lesson.delivery = owaspTop10MisconfigurationVulnerableComponentsAuthoredDelivery;
+    break;
+  }
+}
+
+// Replace the Intermediate Patterns and Composition placeholder in place.
+for (const lesson of lessons["owasp-top-10"] || []) {
+  if (lesson.id === "owasp-top-10-mastery-01-intermediate-patterns-and-composition") {
+    lesson.title = "OWASP Top 10: Intermediate Patterns and Composition";
+    lesson.description = "A four-part lesson on composing OWASP Top 10 controls into layered security architecture, with practical implementation, testing, assessment, and a secure multi-seller marketplace API project.";
+    lesson.delivery = owaspTop10IntermediatePatternsCompositionAuthoredDelivery;
     break;
   }
 }
