@@ -119,6 +119,7 @@ import webApplicationSecurityHttpHttpsFundamentalsMarkdown from "./webApplicatio
 import webApplicationSecurityBrowserServerCommunicationMarkdown from "./webApplicationSecurityBrowserServerCommunicationLessonContent.mjs";
 import webApplicationSecurityFrontendBackendSecurityMarkdown from "./webApplicationSecurityFrontendBackendSecurityLessonContent.mjs";
 import apiSecurityAuthenticationTokensMarkdown from "./apiSecurityAuthenticationTokensLessonContent.mjs";
+import apiSecurityObjectLevelAuthorizationMarkdown from "./apiSecurityObjectLevelAuthorizationLessonContent.mjs";
 import aiFundamentalsAiAndMachineLearningConceptsMarkdown from "./aiFundamentalsAiAndMachineLearningConceptsLessonContent.mjs";
 import aiFundamentalsDataModelsRepresentationsMarkdown from "./aiFundamentalsDataModelsRepresentationsLessonContent.mjs";
 import aiFundamentalsTrainingInferenceMarkdown from "./aiFundamentalsTrainingInferenceLessonContent.mjs";
@@ -1882,6 +1883,12 @@ const apiSecurityAuthenticationTokensAuthoredDelivery = makeAuthoredMarkdownDeli
   apiSecurityAuthenticationTokensMarkdown,
   "api-security-01-api-authentication-and-tokens",
   "A four-part lesson on API authentication and tokens, distinguishing authentication from authorization and covering API keys, bearer tokens, JWT validation, OAuth 2.0 and OpenID Connect, secure token storage, theft, replay and revocation. Includes a Node.js/Express implementation, testing challenges, interview answers, real-world scenarios, and a secure marketplace project.",
+  {}
+);
+const apiSecurityObjectLevelAuthorizationAuthoredDelivery = makeAuthoredMarkdownDelivery(
+  apiSecurityObjectLevelAuthorizationMarkdown,
+  "api-security-02-object-level-authorization",
+  "A four-part practical lesson on object-level authorization, IDOR and BOLA, ownership and access-control models, database-level checks, multi-tenant and nested-resource security, field-level permissions, Express/MongoDB implementation, authorization testing, interview questions, and a secure marketplace project.",
   {}
 );
 const cybersecurityFundamentalsThreatsVulnerabilitiesRiskAuthoredDelivery = makeAuthoredMarkdownDelivery(
@@ -5723,6 +5730,16 @@ for (const lesson of lessons["api-security"] || []) {
     lesson.title = "API Security: API Authentication and Tokens";
     lesson.description = "A four-part lesson on API authentication and tokens, covering authentication versus authorization, API keys, bearer tokens, JWT validation, OAuth and OpenID Connect, token storage and revocation, secure Express implementation, testing, interview Q&As, real-world scenarios, and a marketplace project.";
     lesson.delivery = apiSecurityAuthenticationTokensAuthoredDelivery;
+    break;
+  }
+}
+
+// Replace the Object-Level Authorization placeholder in place.
+for (const lesson of lessons["api-security"] || []) {
+  if (lesson.id === "api-security-02-object-level-authorization") {
+    lesson.title = "API Security: Object-Level Authorization";
+    lesson.description = "A four-part practical lesson covering object-level authorization, IDOR and BOLA, ownership checks, access-control models, multi-tenant and nested-resource security, Express/MongoDB implementation, testing, interview Q&As, and a secure marketplace project.";
+    lesson.delivery = apiSecurityObjectLevelAuthorizationAuthoredDelivery;
     break;
   }
 }
