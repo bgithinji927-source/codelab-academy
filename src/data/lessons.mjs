@@ -62,6 +62,7 @@ import cybersecurityFundamentalsDefenseInDepthMarkdown from "./cybersecurityFund
 import cybersecurityFundamentalsSecureHabitsCultureMarkdown from "./cybersecurityFundamentalsSecureHabitsCultureLessonContent.mjs";
 import cybersecurityFundamentalsIntermediatePatternsCompositionMarkdown from "./cybersecurityFundamentalsIntermediatePatternsCompositionLessonContent.mjs";
 import ethicalHackingIntroductionMarkdown from "./ethicalHackingIntroductionLessonContent.mjs";
+import ethicalHackingConceptsTypesTerminologiesMarkdown from "./ethicalHackingConceptsTypesTerminologiesLessonContent.mjs";
 import networkingForCybersecurityIntroductionMarkdown from "./networkingForCybersecurityIntroductionLessonContent.mjs";
 import networkingForCybersecurityNetworkTypesMarkdown from "./networkingForCybersecurityNetworkTypesLessonContent.mjs";
 import networkingForCybersecurityTopologiesMarkdown from "./networkingForCybersecurityTopologiesLessonContent.mjs";
@@ -1970,6 +1971,12 @@ const ethicalHackingIntroductionAuthoredDelivery = makeAuthoredMarkdownDelivery(
   ethicalHackingIntroductionMarkdown.replace(/^# PART 4 OF 4\s*—\s*LESSON COMPLETE\s*$/im, "## LESSON COMPLETE"),
   "ethical-hacking-basics-01-authorization-and-rules-of-engagement",
   "A complete, four-part introduction to ethical hacking covering cybersecurity fundamentals, authorization and professional methodology, a safely isolated hands-on laboratory, core security tools, reporting, scenarios, and a practical assessment.",
+  {}
+);
+const ethicalHackingConceptsTypesTerminologiesAuthoredDelivery = makeAuthoredMarkdownDelivery(
+  ethicalHackingConceptsTypesTerminologiesMarkdown,
+  "ethical-hacking-basics-02-attack-surface-mapping-in-a-lab",
+  "A complete, four-part lesson on ethical hacking concepts and terminology, including vulnerabilities, exploits, payloads, attack surfaces, risk, security principles, hacker classifications, assessment types, technical terminology, and a practical security concepts project.",
   {}
 );
 const networkingForCybersecurityIntroductionAuthoredDelivery = makeAuthoredMarkdownDelivery(
@@ -4818,6 +4825,18 @@ ethicalHackingIntroductionPlaceholder.title = "Introduction to Ethical Hacking";
 ethicalHackingIntroductionPlaceholder.description = "Learn ethical hacking fundamentals, authorization, cybersecurity principles, professional assessment methodology, laboratory safety, core tools, responsible reporting, and practical assessment.";
 ethicalHackingIntroductionPlaceholder.level = "Beginner";
 ethicalHackingIntroductionPlaceholder.delivery = ethicalHackingIntroductionAuthoredDelivery;
+
+// Replace the existing Ethical Hacking concepts placeholder with the supplied authored lesson.
+const ethicalHackingConceptsPlaceholder = lessons["ethical-hacking-basics"]?.find(
+  (lesson) => lesson.id === "ethical-hacking-basics-02-attack-surface-mapping-in-a-lab"
+);
+if (!ethicalHackingConceptsPlaceholder) {
+  throw new Error("Could not find the existing Ethical Hacking concepts lesson placeholder");
+}
+ethicalHackingConceptsPlaceholder.title = "Hacking Concepts, Types and Terminologies";
+ethicalHackingConceptsPlaceholder.description = "Learn the core language of ethical hacking, including system components, vulnerabilities, exploits, risk, the CIA Triad, hacker classifications, testing approaches, common security terminology, tools, and applied assessment.";
+ethicalHackingConceptsPlaceholder.level = "Beginner";
+ethicalHackingConceptsPlaceholder.delivery = ethicalHackingConceptsTypesTerminologiesAuthoredDelivery;
 
 // Apply the requested beginner-level Networking for Cybersecurity catalog in place.
 // Preserve every existing lesson ID, position, URL, progress key, and delivery.
