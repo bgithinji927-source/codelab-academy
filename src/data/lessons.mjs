@@ -120,6 +120,7 @@ import webApplicationSecurityBrowserServerCommunicationMarkdown from "./webAppli
 import webApplicationSecurityFrontendBackendSecurityMarkdown from "./webApplicationSecurityFrontendBackendSecurityLessonContent.mjs";
 import apiSecurityAuthenticationTokensMarkdown from "./apiSecurityAuthenticationTokensLessonContent.mjs";
 import apiSecurityObjectLevelAuthorizationMarkdown from "./apiSecurityObjectLevelAuthorizationLessonContent.mjs";
+import apiSecurityValidationRateLimitsMarkdown from "./apiSecurityValidationRateLimitsLessonContent.mjs";
 import aiFundamentalsAiAndMachineLearningConceptsMarkdown from "./aiFundamentalsAiAndMachineLearningConceptsLessonContent.mjs";
 import aiFundamentalsDataModelsRepresentationsMarkdown from "./aiFundamentalsDataModelsRepresentationsLessonContent.mjs";
 import aiFundamentalsTrainingInferenceMarkdown from "./aiFundamentalsTrainingInferenceLessonContent.mjs";
@@ -1889,6 +1890,12 @@ const apiSecurityObjectLevelAuthorizationAuthoredDelivery = makeAuthoredMarkdown
   apiSecurityObjectLevelAuthorizationMarkdown,
   "api-security-02-object-level-authorization",
   "A four-part practical lesson on object-level authorization, IDOR and BOLA, ownership and access-control models, database-level checks, multi-tenant and nested-resource security, field-level permissions, Express/MongoDB implementation, authorization testing, interview questions, and a secure marketplace project.",
+  {}
+);
+const apiSecurityValidationRateLimitsAuthoredDelivery = makeAuthoredMarkdownDelivery(
+  apiSecurityValidationRateLimitsMarkdown,
+  "api-security-03-validation-and-rate-limits",
+  "A four-part practical lesson on API input validation and rate limiting, covering client/server validation, field types, schema-based Zod checks, request body, query, path and upload validation, HTTP 429, IP/user/endpoint limits, brute force and credential stuffing, Redis-backed distributed limits, Express implementation, testing, interviews, and a secure API gateway project.",
   {}
 );
 const cybersecurityFundamentalsThreatsVulnerabilitiesRiskAuthoredDelivery = makeAuthoredMarkdownDelivery(
@@ -5740,6 +5747,16 @@ for (const lesson of lessons["api-security"] || []) {
     lesson.title = "API Security: Object-Level Authorization";
     lesson.description = "A four-part practical lesson covering object-level authorization, IDOR and BOLA, ownership checks, access-control models, multi-tenant and nested-resource security, Express/MongoDB implementation, testing, interview Q&As, and a secure marketplace project.";
     lesson.delivery = apiSecurityObjectLevelAuthorizationAuthoredDelivery;
+    break;
+  }
+}
+
+// Replace the Validation and Rate Limits placeholder in place.
+for (const lesson of lessons["api-security"] || []) {
+  if (lesson.id === "api-security-03-validation-and-rate-limits") {
+    lesson.title = "API Security: Validation and Rate Limits";
+    lesson.description = "A four-part practical lesson covering server-side API validation, Zod schemas and middleware, request and upload validation, rate limiting, HTTP 429, brute-force and credential-stuffing defenses, Redis, Express implementation, testing, interview Q&As, and a secure API gateway project.";
+    lesson.delivery = apiSecurityValidationRateLimitsAuthoredDelivery;
     break;
   }
 }
