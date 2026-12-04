@@ -61,6 +61,7 @@ import cybersecurityFundamentalsThreatsVulnerabilitiesRiskMarkdown from "./cyber
 import cybersecurityFundamentalsDefenseInDepthMarkdown from "./cybersecurityFundamentalsDefenseInDepthLessonContent.mjs";
 import cybersecurityFundamentalsSecureHabitsCultureMarkdown from "./cybersecurityFundamentalsSecureHabitsCultureLessonContent.mjs";
 import cybersecurityFundamentalsIntermediatePatternsCompositionMarkdown from "./cybersecurityFundamentalsIntermediatePatternsCompositionLessonContent.mjs";
+import ethicalHackingIntroductionMarkdown from "./ethicalHackingIntroductionLessonContent.mjs";
 import networkingForCybersecurityIntroductionMarkdown from "./networkingForCybersecurityIntroductionLessonContent.mjs";
 import networkingForCybersecurityNetworkTypesMarkdown from "./networkingForCybersecurityNetworkTypesLessonContent.mjs";
 import networkingForCybersecurityTopologiesMarkdown from "./networkingForCybersecurityTopologiesLessonContent.mjs";
@@ -1963,6 +1964,12 @@ const cybersecurityFundamentalsIntermediatePatternsCompositionAuthoredDelivery =
   cybersecurityFundamentalsIntermediatePatternsCompositionMarkdown.replace(/^\*\*Q(\d+)\.\s+(.+?)\*\*$/gm, "**Question $1**\n\n$2"),
   "cybersecurity-fundamentals-mastery-01-intermediate-patterns-and-composition",
   "A complete, four-part Cybersecurity Fundamentals lesson on composing identity, authorisation, network, data, secrets, supply-chain, detection, recovery, and governance controls into secure systems.",
+  {}
+);
+const ethicalHackingIntroductionAuthoredDelivery = makeAuthoredMarkdownDelivery(
+  ethicalHackingIntroductionMarkdown.replace(/^# PART 4 OF 4\s*—\s*LESSON COMPLETE\s*$/im, "## LESSON COMPLETE"),
+  "ethical-hacking-basics-01-authorization-and-rules-of-engagement",
+  "A complete, four-part introduction to ethical hacking covering cybersecurity fundamentals, authorization and professional methodology, a safely isolated hands-on laboratory, core security tools, reporting, scenarios, and a practical assessment.",
   {}
 );
 const networkingForCybersecurityIntroductionAuthoredDelivery = makeAuthoredMarkdownDelivery(
@@ -4799,6 +4806,18 @@ for (const [index, plan] of ethicalHackingLessonPlan.entries()) {
   // The shared four-part delivery builder runs below; clear any stale delivery first.
   lesson.delivery = undefined;
 }
+
+// Replace the existing Ethical Hacking introduction placeholder with the supplied authored lesson.
+const ethicalHackingIntroductionPlaceholder = lessons["ethical-hacking-basics"]?.find(
+  (lesson) => lesson.id === "ethical-hacking-basics-01-authorization-and-rules-of-engagement"
+);
+if (!ethicalHackingIntroductionPlaceholder) {
+  throw new Error("Could not find the existing Ethical Hacking introduction lesson placeholder");
+}
+ethicalHackingIntroductionPlaceholder.title = "Introduction to Ethical Hacking";
+ethicalHackingIntroductionPlaceholder.description = "Learn ethical hacking fundamentals, authorization, cybersecurity principles, professional assessment methodology, laboratory safety, core tools, responsible reporting, and practical assessment.";
+ethicalHackingIntroductionPlaceholder.level = "Beginner";
+ethicalHackingIntroductionPlaceholder.delivery = ethicalHackingIntroductionAuthoredDelivery;
 
 // Apply the requested beginner-level Networking for Cybersecurity catalog in place.
 // Preserve every existing lesson ID, position, URL, progress key, and delivery.
