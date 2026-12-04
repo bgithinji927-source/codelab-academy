@@ -125,6 +125,7 @@ import apiSecurityLoggingVersioningMarkdown from "./apiSecurityLoggingVersioning
 import apiSecurityIntermediatePatternsCompositionMarkdown from "./apiSecurityIntermediatePatternsCompositionLessonContent.mjs";
 import owaspTop10UnderstandingCommonApplicationRisksMarkdown from "./owaspTop10UnderstandingCommonApplicationRisksLessonContent.mjs";
 import owaspTop10BrokenAccessControlMarkdown from "./owaspTop10BrokenAccessControlLessonContent.mjs";
+import owaspTop10InjectionUnsafeInputMarkdown from "./owaspTop10InjectionUnsafeInputLessonContent.mjs";
 import aiFundamentalsAiAndMachineLearningConceptsMarkdown from "./aiFundamentalsAiAndMachineLearningConceptsLessonContent.mjs";
 import aiFundamentalsDataModelsRepresentationsMarkdown from "./aiFundamentalsDataModelsRepresentationsLessonContent.mjs";
 import aiFundamentalsTrainingInferenceMarkdown from "./aiFundamentalsTrainingInferenceLessonContent.mjs";
@@ -1924,6 +1925,12 @@ const owaspTop10BrokenAccessControlAuthoredDelivery = makeAuthoredMarkdownDelive
   owaspTop10BrokenAccessControlMarkdown,
   "owasp-top-10-02-broken-access-control",
   "A four-part lesson on broken access control, authentication versus authorization, IDOR and BOLA, privilege escalation, permission models, least privilege, object and tenant-level checks, and secure implementation and testing. Includes practical assessment, interview questions, and a security project.",
+  {}
+);
+const owaspTop10InjectionUnsafeInputAuthoredDelivery = makeAuthoredMarkdownDelivery(
+  owaspTop10InjectionUnsafeInputMarkdown,
+  "owasp-top-10-03-injection-and-unsafe-input",
+  "A four-part practical lesson on handling untrusted input safely and preventing SQL, NoSQL, command, LDAP, XPath, template, and browser-based injection. Covers validation, sanitization, encoding, secure data processing, and building and testing an injection-resistant Node.js API, with practical work and interview assessment.",
   {}
 );
 const cybersecurityFundamentalsThreatsVulnerabilitiesRiskAuthoredDelivery = makeAuthoredMarkdownDelivery(
@@ -5825,6 +5832,16 @@ for (const lesson of lessons["owasp-top-10"] || []) {
     lesson.title = "OWASP Top 10: Broken Access Control";
     lesson.description = "A four-part lesson on broken access control, authentication versus authorization, IDOR and BOLA, privilege escalation, permission models, least privilege, object and tenant-level checks, and secure implementation and testing. Includes practical assessment, interview questions, and a security project.";
     lesson.delivery = owaspTop10BrokenAccessControlAuthoredDelivery;
+    break;
+  }
+}
+
+// Replace the Injection and Unsafe Input placeholder in place.
+for (const lesson of lessons["owasp-top-10"] || []) {
+  if (lesson.id === "owasp-top-10-03-injection-and-unsafe-input") {
+    lesson.title = "OWASP Top 10: Injection and Unsafe Input";
+    lesson.description = "A four-part practical lesson on handling untrusted input safely and preventing SQL, NoSQL, command, LDAP, XPath, template, and browser-based injection. Covers validation, sanitization, encoding, secure data processing, and building and testing an injection-resistant Node.js API, with practical work and interview assessment.";
+    lesson.delivery = owaspTop10InjectionUnsafeInputAuthoredDelivery;
     break;
   }
 }
