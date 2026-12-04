@@ -123,6 +123,7 @@ import apiSecurityObjectLevelAuthorizationMarkdown from "./apiSecurityObjectLeve
 import apiSecurityValidationRateLimitsMarkdown from "./apiSecurityValidationRateLimitsLessonContent.mjs";
 import apiSecurityLoggingVersioningMarkdown from "./apiSecurityLoggingVersioningLessonContent.mjs";
 import apiSecurityIntermediatePatternsCompositionMarkdown from "./apiSecurityIntermediatePatternsCompositionLessonContent.mjs";
+import owaspTop10UnderstandingCommonApplicationRisksMarkdown from "./owaspTop10UnderstandingCommonApplicationRisksLessonContent.mjs";
 import aiFundamentalsAiAndMachineLearningConceptsMarkdown from "./aiFundamentalsAiAndMachineLearningConceptsLessonContent.mjs";
 import aiFundamentalsDataModelsRepresentationsMarkdown from "./aiFundamentalsDataModelsRepresentationsLessonContent.mjs";
 import aiFundamentalsTrainingInferenceMarkdown from "./aiFundamentalsTrainingInferenceLessonContent.mjs";
@@ -1910,6 +1911,12 @@ const apiSecurityIntermediatePatternsCompositionAuthoredDelivery = makeAuthoredM
   apiSecurityIntermediatePatternsCompositionMarkdown,
   "api-security-mastery-01-intermediate-patterns-and-composition",
   "A four-part practical lesson on API architecture and composition, middleware ordering, separation of concerns, controllers, services, repositories, dependency injection, gateways, idempotency, retries, circuit breakers, caching, queues, event-driven patterns, and a production-style marketplace API project.",
+  {}
+);
+const owaspTop10UnderstandingCommonApplicationRisksAuthoredDelivery = makeAuthoredMarkdownDelivery(
+  owaspTop10UnderstandingCommonApplicationRisksMarkdown,
+  "owasp-top-10-01-understanding-common-application-risks",
+  "A four-part lesson introducing the OWASP Top 10:2025, explaining common application risks and all ten risk categories, and guiding a practical security assessment with Node.js, Express, and MongoDB. Includes interview questions, a marketplace security project, and a completion checklist.",
   {}
 );
 const cybersecurityFundamentalsThreatsVulnerabilitiesRiskAuthoredDelivery = makeAuthoredMarkdownDelivery(
@@ -5791,6 +5798,16 @@ for (const lesson of lessons["api-security"] || []) {
     lesson.title = "API Security: Intermediate Patterns and Composition";
     lesson.description = "A four-part practical lesson on API architecture and composition, middleware ordering, separation of concerns, controllers, services, repositories, dependency injection, gateways, idempotency, retries, circuit breakers, caching, queues, event-driven patterns, and a production-style marketplace API project.";
     lesson.delivery = apiSecurityIntermediatePatternsCompositionAuthoredDelivery;
+    break;
+  }
+}
+
+// Replace the Understanding Common Application Risks placeholder in place.
+for (const lesson of lessons["owasp-top-10"] || []) {
+  if (lesson.id === "owasp-top-10-01-understanding-common-application-risks") {
+    lesson.title = "OWASP Top 10: Understanding Common Application Risks";
+    lesson.description = "A four-part lesson introducing the OWASP Top 10:2025, explaining common application risks and all ten risk categories, and guiding a practical security assessment with Node.js, Express, and MongoDB. Includes interview questions, a marketplace security project, and a completion checklist.";
+    lesson.delivery = owaspTop10UnderstandingCommonApplicationRisksAuthoredDelivery;
     break;
   }
 }
