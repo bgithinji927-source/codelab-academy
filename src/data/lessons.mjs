@@ -121,6 +121,7 @@ import webApplicationSecurityFrontendBackendSecurityMarkdown from "./webApplicat
 import apiSecurityAuthenticationTokensMarkdown from "./apiSecurityAuthenticationTokensLessonContent.mjs";
 import apiSecurityObjectLevelAuthorizationMarkdown from "./apiSecurityObjectLevelAuthorizationLessonContent.mjs";
 import apiSecurityValidationRateLimitsMarkdown from "./apiSecurityValidationRateLimitsLessonContent.mjs";
+import apiSecurityLoggingVersioningMarkdown from "./apiSecurityLoggingVersioningLessonContent.mjs";
 import aiFundamentalsAiAndMachineLearningConceptsMarkdown from "./aiFundamentalsAiAndMachineLearningConceptsLessonContent.mjs";
 import aiFundamentalsDataModelsRepresentationsMarkdown from "./aiFundamentalsDataModelsRepresentationsLessonContent.mjs";
 import aiFundamentalsTrainingInferenceMarkdown from "./aiFundamentalsTrainingInferenceLessonContent.mjs";
@@ -1896,6 +1897,12 @@ const apiSecurityValidationRateLimitsAuthoredDelivery = makeAuthoredMarkdownDeli
   apiSecurityValidationRateLimitsMarkdown,
   "api-security-03-validation-and-rate-limits",
   "A four-part practical lesson on API input validation and rate limiting, covering client/server validation, field types, schema-based Zod checks, request body, query, path and upload validation, HTTP 429, IP/user/endpoint limits, brute force and credential stuffing, Redis-backed distributed limits, Express implementation, testing, interviews, and a secure API gateway project.",
+  {}
+);
+const apiSecurityLoggingVersioningAuthoredDelivery = makeAuthoredMarkdownDelivery(
+  apiSecurityLoggingVersioningMarkdown,
+  "api-security-04-api-logging-and-versioning",
+  "A four-part practical lesson covering structured application and audit logs, request/correlation IDs, secure redaction, log injection and retention, centralized monitoring, API versioning strategies, compatibility, deprecation and sunset policies, a Node.js/Express/Winston/Morgan project, testing, interview questions, and a versioned marketplace API.",
   {}
 );
 const cybersecurityFundamentalsThreatsVulnerabilitiesRiskAuthoredDelivery = makeAuthoredMarkdownDelivery(
@@ -5757,6 +5764,16 @@ for (const lesson of lessons["api-security"] || []) {
     lesson.title = "API Security: Validation and Rate Limits";
     lesson.description = "A four-part practical lesson covering server-side API validation, Zod schemas and middleware, request and upload validation, rate limiting, HTTP 429, brute-force and credential-stuffing defenses, Redis, Express implementation, testing, interview Q&As, and a secure API gateway project.";
     lesson.delivery = apiSecurityValidationRateLimitsAuthoredDelivery;
+    break;
+  }
+}
+
+// Replace the API Logging and Versioning placeholder in place.
+for (const lesson of lessons["api-security"] || []) {
+  if (lesson.id === "api-security-04-api-logging-and-versioning") {
+    lesson.title = "API Security: API Logging and Versioning";
+    lesson.description = "A four-part practical lesson on structured application and audit logging, request IDs, redacting sensitive data, log injection and retention, centralized monitoring, API versioning, backward compatibility, deprecation, Express implementation, testing, interview Q&As, and a versioned marketplace API project.";
+    lesson.delivery = apiSecurityLoggingVersioningAuthoredDelivery;
     break;
   }
 }
