@@ -49,12 +49,12 @@ import fetchWithAuth from "./utils/fetchWithAuth";
 import { buildFallbackCourseAccess, findCourseAccess } from "./utils/courseAccess";
 import CourseLogo from "./components/CourseLogo";
 import LearnerAssessmentModal from "./components/LearnerAssessmentModal";
-import { getLessonsByCourse } from "./data/lessons.mjs";
+import { getLessonsByCourse, legacyCourseAliases } from "./data/lessons.mjs";
 import { KAI_UI_EVENT, installKaiUiBridge } from "./utils/kaiUiBridge";
 
 function DashboardCategoryView({ category, onOpenCourse, onViewCourses, courseCatalog, courseAccess, isAdmin, user, onRequireAuth, onUserUpdated }) {
   const [waitlistedCourseIds, setWaitlistedCourseIds] = useState(() => new Set(
-    (user?.waitlistedCourses || []).map((item) => String(item.courseId))
+    (user?.waitlistedCourses || []).map((item) => legacyCourseAliases[String(item.courseId)] || String(item.courseId))
   ));
   const [waitlistState, setWaitlistState] = useState(null);
   const visibleCourses = courseCatalog.filter((course) => course.category === category && course.active !== false);

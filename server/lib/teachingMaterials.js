@@ -1,6 +1,7 @@
 const mammoth = require("mammoth");
 const { PDFParse } = require("pdf-parse");
 const TeachingMaterial = require("../models/TeachingMaterial");
+const courseConsolidation = require("../../src/data/courseConsolidation.json");
 
 const MAX_TEXT_LENGTH = 8_000_000;
 const CHUNK_SIZE = 1800;
@@ -61,12 +62,20 @@ function tokenize(value) {
 
 async function retrieveTeachingContext({ courseId, lessonId, query, limit = 6 }) {
   if (!courseId || !query || TeachingMaterial.db.readyState !== 1) return { text: "", sources: [] };
+  const legacyCourseIds = Object.entries(courseConsolidation.legacyCourseAliases)
+    .filter(([, canonicalId]) => String(canonicalId) === String(courseId))
+    .map(([legacyId]) => legacyId);
+  const courseIds = [...new Set([String(courseId), ...legacyCourseIds])];
+  const matchingLegacyLessonIds = Object.entries(courseConsolidation.legacyLessonAliases)
+    .filter(([, mapped]) => mapped.courseId === String(courseId) && mapped.lessonId === String(lessonId || ""))
+    .map(([sourceKey]) => sourceKey.split(":").slice(1).join(":"));
+  const lessonIds = [...new Set([String(lessonId || ""), ...matchingLegacyLessonIds])];
   const materials = await TeachingMaterial.find({
-    courseId: String(courseId),
+    courseId: { $in: courseIds },
     enabled: true,
     status: "ready",
-    $or: [{ lessonId: String(lessonId || "") }, { lessonId: "" }],
-  }).select("title originalFilename lessonId lessonTitle extractedText").lean();
+    $or: [{ lessonId: { $in: lessonIds } }, { lessonId: "" }],
+  }).select("courseId title originalFilename lessonId lessonTitle extractedText").lean();
   const queryTokens = tokenize(query);
   const candidates = [];
   for (const material of materials) {
@@ -74,9 +83,10 @@ async function retrieveTeachingContext({ courseId, lessonId, query, limit = 6 })
     chunks.forEach((chunk, index) => {
       const lower = chunk.toLowerCase();
       const matchedTokens = queryTokens.reduce((total, token) => total + (lower.includes(token) ? 1 : 0), 0);
+      const mappedLessonId = courseConsolidation.legacyLessonAliases[`${material.courseId}:${material.lessonId}`]?.lessonId;
       const score = matchedTokens
         + (matchedTokens > 0 ? Math.min(matchedTokens, 8) : 0)
-        + (String(material.lessonId) === String(lessonId) ? 8 : 0);
+        + (String(material.lessonId) === String(lessonId) || mappedLessonId === String(lessonId) ? 8 : 0);
       if (score > 0) candidates.push({ score, chunk, index, material });
     });
   }

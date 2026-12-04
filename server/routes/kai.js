@@ -5,9 +5,11 @@ const Video = require("../models/Video");
 const ensureAuth = require("../middleware/ensureAuth");
 const { serializeVideo } = require("../lib/videoCatalog");
 const { getCatalogCourses, getCatalogLessons } = require("../lib/catalog");
+const courseConsolidation = require("../../src/data/courseConsolidation.json");
 const {
   buildLearnerCourseAccess,
   findCourseAccess,
+  getMigratedCourseProgress,
   isComplete,
 } = require("../lib/progression");
 const { getPlatformSettings } = require("../lib/challenges");
@@ -246,8 +248,10 @@ async function findRelevantVideo({ course, lesson, learnerMessage }) {
           + (lessonText.includes(token) ? 4 : 0)
           + (courseText.includes(token) ? 3 : 0)
           + (description.includes(token) ? 2 : 0), 0);
-        const sameCourse = course && (String(video.courseId) === String(course.id) || courseText.includes(String(course.title || "").toLowerCase()));
-        const sameLesson = lesson && (String(video.lessonId) === String(lesson.id) || lessonText.includes(String(lesson.title || "").toLowerCase()));
+        const mappedCourseId = courseConsolidation.legacyCourseAliases[String(video.courseId)] || String(video.courseId || "");
+        const mappedLessonId = courseConsolidation.legacyLessonAliases[`${video.courseId}:${video.lessonId}`]?.lessonId;
+        const sameCourse = course && (mappedCourseId === String(course.id) || courseText.includes(String(course.title || "").toLowerCase()));
+        const sameLesson = lesson && (mappedLessonId === String(lesson.id) || String(video.lessonId) === String(lesson.id) || lessonText.includes(String(lesson.title || "").toLowerCase()));
         return { video, score: score + (sameCourse ? 6 : 0) + (sameLesson ? 8 : 0) };
       })
       .filter((item) => item.score > 0)
@@ -265,8 +269,10 @@ async function findVerifiedVideoById({ course, lesson, videoId }) {
     if (!mongoose.Types.ObjectId.isValid(videoId)) return null;
     const video = await Video.findOne({ _id: videoId, active: true }).lean();
     if (!video) return null;
-    const sameCourse = !course || String(video.courseId) === String(course.id);
-    const sameLesson = !lesson || String(video.lessonId) === String(lesson.id);
+    const mappedCourseId = courseConsolidation.legacyCourseAliases[String(video.courseId)] || String(video.courseId || "");
+    const mappedLessonId = courseConsolidation.legacyLessonAliases[`${video.courseId}:${video.lessonId}`]?.lessonId;
+    const sameCourse = !course || mappedCourseId === String(course.id);
+    const sameLesson = !lesson || mappedLessonId === String(lesson.id) || String(video.lessonId) === String(lesson.id);
     if (!sameCourse && !sameLesson) return null;
     return serializeVideo(video);
   } catch (error) {
@@ -615,25 +621,31 @@ router.post("/courses/:courseId/start", ensureAuth, async (req, res) => {
     const firstCatalogLesson = catalogLessons[0] || null;
 
     let cp = user.courseProgress.find((p) => String(p.courseId) === String(courseId));
-    const isNewCourseEnrollment = !cp;
+    const migratedProgress = getMigratedCourseProgress(user, courseId);
+    const isNewCourseEnrollment = !cp && !migratedProgress;
     if (!cp) {
       cp = {
         courseId,
         courseTitle: courseTitle || "",
-        lessonsCompleted: 0,
+        lessonsCompleted: migratedProgress?.lessonsCompleted || 0,
         totalLessons: actualTotalLessons,
-        lastLessonIndex: 0,
-        completedLessonIds: [],
-        startedAt: new Date(),
-        lastAccessedAt: new Date(),
+        lastLessonIndex: migratedProgress?.lastLessonIndex || 0,
+        completedLessonIds: migratedProgress?.completedLessonIds || [],
+        startedAt: migratedProgress?.startedAt || new Date(),
+        lastAccessedAt: migratedProgress?.lastAccessedAt || new Date(),
         unlockedAt: requestedCourseAccess.isEntry ? new Date() : requestedCourseAccess.unlockedAt || new Date(),
-        unlockedBy: requestedCourseAccess.isEntry ? "system-entry" : "kai",
+        unlockedBy: migratedProgress ? "legacy-progress-migration" : requestedCourseAccess.isEntry ? "system-entry" : "kai",
       };
       user.courseProgress.push(cp);
       user.coursesStarted = (Number(user.coursesStarted) || 0) + 1;
     } else {
       cp.courseTitle = courseTitle || cp.courseTitle || "";
       if (actualTotalLessons > 0) cp.totalLessons = actualTotalLessons;
+      if (migratedProgress) {
+        cp.lessonsCompleted = Math.min(actualTotalLessons, Math.max(Number(cp.lessonsCompleted) || 0, migratedProgress.lessonsCompleted));
+        cp.completedLessonIds = [...new Set([...(cp.completedLessonIds || []), ...migratedProgress.completedLessonIds])];
+        cp.lastLessonIndex = Math.max(Number(cp.lastLessonIndex) || 0, migratedProgress.lastLessonIndex);
+      }
       if (!cp.startedAt) cp.startedAt = cp.lastAccessedAt || new Date();
       if (!cp.unlockedAt) cp.unlockedAt = requestedCourseAccess.isEntry ? new Date() : requestedCourseAccess.unlockedAt || new Date();
       if (!cp.unlockedBy) cp.unlockedBy = requestedCourseAccess.isEntry ? "system-entry" : "kai";

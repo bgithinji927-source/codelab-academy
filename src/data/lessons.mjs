@@ -2,6 +2,7 @@
 // CODELAB ACADEMY - LESSON DATA
 // Deep-learning lesson structure for Kai
 // ============================================
+import courseConsolidation from "./courseConsolidation.json" with { type: "json" };
 import pythonListsCollectionsDelivery from "./pythonListsCollectionsDelivery.mjs";
 import pythonDictionariesDelivery from "./pythonDictionariesDelivery.mjs";
 import pythonLoopsDelivery from "./pythonLoopsDelivery.mjs";
@@ -5716,6 +5717,61 @@ for (const lesson of lessons["ai-fundamentals"] || []) {
   }
 }
 
+// Replace only the seven approved categories with their consolidated curricula.
+// Keep authored AI Fundamentals lesson objects intact, including their stable
+// IDs, progress keys, delivery definitions, and four-part authored content.
+const consolidatedLegacyLessons = new Map(
+  Object.keys(courseConsolidation.legacyCourseAliases).map((courseId) => [
+    courseId,
+    lessons[courseId] || [],
+  ])
+);
+const consolidatedCourseIds = new Set(courseConsolidation.courses.map((course) => course.id));
+Object.keys(courseConsolidation.legacyCourseAliases).forEach((courseId) => {
+  if (!consolidatedCourseIds.has(courseId)) delete lessons[courseId];
+});
+
+function makeConsolidatedLesson(course, lessonPlan, index) {
+  const existingAuthoredLesson = (course.legacyCourseIds || [])
+    .flatMap((courseId) => consolidatedLegacyLessons.get(courseId) || [])
+    .find((lesson) => lesson.id === lessonPlan.id && lesson.delivery?.type === "authored");
+  if (existingAuthoredLesson) return existingAuthoredLesson;
+
+  const focus = lessonPlan.coverageTopics.join("; ");
+  const courseTitle = course.title;
+  const answer = `Apply ${lessonPlan.title.toLowerCase()} with a clear example, a test, and an explanation of the trade-off`;
+  const lesson = makeLesson({
+    id: lessonPlan.id,
+    title: lessonPlan.title,
+    focus,
+    code: `const studyPlan = {\n  course: ${JSON.stringify(courseTitle)},\n  lesson: ${JSON.stringify(lessonPlan.title)},\n  coverage: ${JSON.stringify(lessonPlan.coverageTopics)},\n  verify: true\n};\n\nconsole.log(studyPlan);`,
+    challenge: `Apply ${lessonPlan.title.toLowerCase()} in a small, practical scenario. Address each study area: ${lessonPlan.coverageTopics.join("; ")}. Test a normal case and one failure or boundary case, then explain your decisions.`,
+    starterCode: `const practice = {\n  lesson: ${JSON.stringify(lessonPlan.title)},\n  areas: ${JSON.stringify(lessonPlan.coverageTopics)},\n  example: "",\n  test: "",\n  tradeOff: ""\n};\n\nconsole.log(practice);`,
+    quizQuestion: `Which practice best demonstrates ${lessonPlan.title.toLowerCase()}?`,
+    quizOptions: [answer, "Skip the relevant inputs and assumptions", "Ignore errors and boundary cases", "Adopt a tool without checking the trade-offs"],
+    quizAnswer: answer,
+  });
+  const progressiveLevel = index < 5 ? "Beginner" : index < 10 ? "Intermediate" : "Advanced";
+  lesson.level = progressiveLevel;
+  lesson.description = `Study ${lessonPlan.title.toLowerCase()} through concise explanations and practical work covering ${lessonPlan.coverageTopics.join(", ")}.`;
+  lesson.objectives = lessonPlan.coverageTopics.map((topic) => `Explain and apply ${topic.toLowerCase()}`);
+  lesson.sections.push({
+    type: "deepDive",
+    title: "Coverage and professional practice",
+    content: `This lesson brings together these study areas:\n\n${lessonPlan.coverageTopics.map((topic) => `- ${topic}`).join("\n")}\n\nConnect each idea to the example, test the assumptions, and explain how the work can be reviewed or improved in a real project.`,
+  });
+  return lesson;
+}
+
+courseConsolidation.courses.forEach((course) => {
+  lessons[course.id] = course.lessons.map((lessonPlan, index) =>
+    makeConsolidatedLesson(course, lessonPlan, index)
+  );
+});
+
+const legacyCourseAliases = courseConsolidation.legacyCourseAliases;
+const legacyLessonAliases = courseConsolidation.legacyLessonAliases;
+
 // Keep the learner path predictable even when lessons are added, generated, or
 // edited later. The original order is preserved within the same difficulty so
 // related topics and project milestones remain in their intended sequence.
@@ -5733,7 +5789,7 @@ Object.values(lessons).forEach((courseLessons) => {
   });
 });
 
-export { lessons };
+export { lessons, legacyCourseAliases, legacyLessonAliases };
 
 // ============================================
 // HELPER FUNCTIONS

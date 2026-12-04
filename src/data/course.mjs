@@ -1,3 +1,5 @@
+import courseConsolidation from "./courseConsolidation.json" with { type: "json" };
+
 const courses = [
   // =========================
   // CODING — 12 COURSES
@@ -1068,9 +1070,33 @@ const OPEN_COURSE_IDS = new Set([
   "cybersecurity-fundamentals",
 ]);
 
-const courseCatalog = courses.map((course) => ({
+const consolidatedCategories = new Set([
+  "Developer Tools",
+  "AI Tools",
+  "Databases",
+  "DevOps",
+  "Mobile Development",
+  "Game Development",
+  "System Design",
+]);
+const consolidatedByCategory = new Map();
+courseConsolidation.courses.forEach((course) => {
+  const categoryCourses = consolidatedByCategory.get(course.category) || [];
+  categoryCourses.push(course);
+  consolidatedByCategory.set(course.category, categoryCourses);
+});
+const emittedCategories = new Set();
+const catalogSource = courses.flatMap((course) => {
+  if (!consolidatedCategories.has(course.category)) return [course];
+  if (emittedCategories.has(course.category)) return [];
+  emittedCategories.add(course.category);
+  return consolidatedByCategory.get(course.category) || [];
+});
+
+const courseCatalog = catalogSource.map((course) => ({
   ...course,
   enrollmentStatus: OPEN_COURSE_IDS.has(course.id) ? "open" : "coming-soon",
 }));
 
+export { courseConsolidation };
 export default courseCatalog;

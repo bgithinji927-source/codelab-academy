@@ -3,15 +3,17 @@ const mongoose = require("mongoose");
 const User = require("../models/User");
 const ensureAuth = require("../middleware/ensureAuth");
 const { getCatalogCourses } = require("../lib/catalog");
+const courseConsolidation = require("../../src/data/courseConsolidation.json");
 
 const router = express.Router();
 
 router.post("/", ensureAuth, async (req, res) => {
   try {
-    const courseId = String(req.body?.courseId || "").trim();
-    if (!courseId) {
+    const requestedCourseId = String(req.body?.courseId || "").trim();
+    if (!requestedCourseId) {
       return res.status(400).json({ success: false, message: "Course ID is required" });
     }
+    const courseId = courseConsolidation.legacyCourseAliases[requestedCourseId] || requestedCourseId;
 
     if (mongoose.connection.readyState !== 1) {
       return res.status(503).json({
@@ -37,7 +39,11 @@ router.post("/", ensureAuth, async (req, res) => {
     }
 
     if (!Array.isArray(user.waitlistedCourses)) user.waitlistedCourses = [];
-    const alreadyJoined = user.waitlistedCourses.some((item) => String(item.courseId) === courseId);
+    const alreadyJoined = user.waitlistedCourses.some((item) => {
+      const itemCourseId = String(item.courseId);
+      return itemCourseId === courseId
+        || courseConsolidation.legacyCourseAliases[itemCourseId] === courseId;
+    });
     if (!alreadyJoined) {
       user.waitlistedCourses.push({
         courseId,

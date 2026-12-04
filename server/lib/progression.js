@@ -1,4 +1,5 @@
 const { isAdministrator } = require("./admin");
+const courseConsolidation = require("../../src/data/courseConsolidation.json");
 
 const DEFAULT_ENTRY_COURSE_ID = "python";
 
@@ -50,11 +51,71 @@ function isKaiReady(progress) {
   return Boolean(progress && progress.readyForNextCourse === true);
 }
 
+function getMigratedCourseProgress(user, courseId) {
+  const course = courseConsolidation.courses.find((item) => String(item.id) === String(courseId));
+  if (!course) return null;
+  const targetLessonIds = course.lessons.map((lesson) => lesson.id);
+  const targetLessonIdSet = new Set(targetLessonIds);
+  const sourceProgress = (Array.isArray(user?.courseProgress) ? user.courseProgress : [])
+    .filter((progress) => courseConsolidation.legacyCourseAliases[String(progress.courseId)] === String(courseId));
+  if (!sourceProgress.length) return null;
+
+  const mappedLessonIds = new Set();
+  let estimatedCompleted = 0;
+  sourceProgress.forEach((progress) => {
+    const oldCourseId = String(progress.courseId);
+    const completedIds = Array.isArray(progress.completedLessonIds) ? progress.completedLessonIds : [];
+    let matchedCount = 0;
+    completedIds.forEach((lessonId) => {
+      const mapped = courseConsolidation.legacyLessonAliases[`${oldCourseId}:${lessonId}`];
+      const newLessonId = mapped?.courseId === String(courseId) ? mapped.lessonId : null;
+      if (newLessonId && targetLessonIdSet.has(newLessonId)) {
+        mappedLessonIds.add(newLessonId);
+        matchedCount += 1;
+      } else if (oldCourseId === String(courseId) && targetLessonIdSet.has(String(lessonId))) {
+        mappedLessonIds.add(String(lessonId));
+        matchedCount += 1;
+      }
+    });
+    const oldTotal = Math.max(1, Number(progress.totalLessons) || 36);
+    const oldCompleted = Math.max(0, Number(progress.lessonsCompleted) || 0);
+    const proportionalEstimate = Math.round((oldCompleted / oldTotal) * targetLessonIds.length);
+    estimatedCompleted += Math.max(0, proportionalEstimate - matchedCount);
+  });
+
+  const completedLessonIds = targetLessonIds.filter((lessonId) => mappedLessonIds.has(lessonId));
+  const lessonsCompleted = Math.min(
+    targetLessonIds.length,
+    Math.max(completedLessonIds.length + estimatedCompleted, 0)
+  );
+  const canonicalCompletedIds = targetLessonIds.slice(0, lessonsCompleted);
+  const mostRecent = sourceProgress
+    .map((progress) => progress.lastAccessedAt || progress.startedAt)
+    .filter(Boolean)
+    .sort((left, right) => new Date(right) - new Date(left))[0] || null;
+
+  return {
+    courseId: String(courseId),
+    courseTitle: course.title,
+    lessonsCompleted,
+    totalLessons: targetLessonIds.length,
+    lastLessonIndex: Math.max(0, lessonsCompleted - 1),
+    completedLessonIds: canonicalCompletedIds,
+    lastAccessedAt: mostRecent,
+    startedAt: sourceProgress.find((progress) => progress.startedAt)?.startedAt || mostRecent,
+    migratedFromCourseIds: sourceProgress.map((progress) => String(progress.courseId)),
+  };
+}
+
 function buildLearnerCourseAccess(user, courses = []) {
   const activeCourses = (Array.isArray(courses) ? courses : [])
     .filter((course) => course && course.active !== false);
   const progressList = Array.isArray(user?.courseProgress) ? user.courseProgress : [];
-  const progressById = new Map(progressList.map((progress) => [String(progress.courseId), progress]));
+  const progressById = new Map();
+  activeCourses.forEach((course) => {
+    const normalized = getMigratedCourseProgress(user, course.id);
+    if (normalized) progressById.set(String(course.id), normalized);
+  });
   const configuredEntryId = entryCourseId();
   const entryIndex = Math.max(
     0,
@@ -137,6 +198,7 @@ module.exports = {
   isStarted,
   isComplete,
   isKaiReady,
+  getMigratedCourseProgress,
   buildLearnerCourseAccess,
   findCourseAccess,
 };
