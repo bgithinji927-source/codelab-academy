@@ -64,6 +64,7 @@ import cybersecurityFundamentalsIntermediatePatternsCompositionMarkdown from "./
 import ethicalHackingIntroductionMarkdown from "./ethicalHackingIntroductionLessonContent.mjs";
 import ethicalHackingConceptsTypesTerminologiesMarkdown from "./ethicalHackingConceptsTypesTerminologiesLessonContent.mjs";
 import ethicalHackingLawsEthicsLegalAuthorizationMarkdown from "./ethicalHackingLawsEthicsLegalAuthorizationLessonContent.mjs";
+import ethicalHackingPenetrationTestingMethodologiesAndFrameworksMarkdown from "./ethicalHackingPenetrationTestingMethodologiesAndFrameworksLessonContent.mjs";
 import networkingForCybersecurityIntroductionMarkdown from "./networkingForCybersecurityIntroductionLessonContent.mjs";
 import networkingForCybersecurityNetworkTypesMarkdown from "./networkingForCybersecurityNetworkTypesLessonContent.mjs";
 import networkingForCybersecurityTopologiesMarkdown from "./networkingForCybersecurityTopologiesLessonContent.mjs";
@@ -1984,6 +1985,12 @@ const ethicalHackingLawsEthicsLegalAuthorizationAuthoredDelivery = makeAuthoredM
   ethicalHackingLawsEthicsLegalAuthorizationMarkdown,
   "ethical-hacking-basics-03-controlled-validation",
   "A four-part lesson on cybersecurity law and ethics, Kenyan legal requirements, written authorization and scope, privacy and data handling, responsible disclosure, professional practice, and applied ethical decision-making.",
+  {}
+);
+const ethicalHackingPenetrationTestingMethodologiesAndFrameworksAuthoredDelivery = makeAuthoredMarkdownDelivery(
+  ethicalHackingPenetrationTestingMethodologiesAndFrameworksMarkdown,
+  "ethical-hacking-basics-04-evidence-and-responsible-reporting",
+  "A four-part lesson on structuring authorized penetration tests with professional methodologies and frameworks, applying a safe assessment lifecycle, and documenting findings through practical scenarios and a final project.",
   {}
 );
 const networkingForCybersecurityIntroductionAuthoredDelivery = makeAuthoredMarkdownDelivery(
@@ -4856,6 +4863,18 @@ ethicalHackingLawsEthicsLegalAuthorizationPlaceholder.title = "Ethical Hacking L
 ethicalHackingLawsEthicsLegalAuthorizationPlaceholder.description = "Learn how cybersecurity law and professional ethics shape ethical hacking, including Kenyan legal requirements, written authorization, scope, privacy, responsible disclosure, and safe real-world practice.";
 ethicalHackingLawsEthicsLegalAuthorizationPlaceholder.level = "Beginner";
 ethicalHackingLawsEthicsLegalAuthorizationPlaceholder.delivery = ethicalHackingLawsEthicsLegalAuthorizationAuthoredDelivery;
+
+// Replace the existing Ethical Hacking methodologies placeholder with attachment 15.
+const ethicalHackingPenetrationTestingMethodologiesPlaceholder = lessons["ethical-hacking-basics"]?.find(
+  (lesson) => lesson.id === "ethical-hacking-basics-04-evidence-and-responsible-reporting"
+);
+if (!ethicalHackingPenetrationTestingMethodologiesPlaceholder) {
+  throw new Error("Could not find the existing Ethical Hacking methodologies lesson placeholder");
+}
+ethicalHackingPenetrationTestingMethodologiesPlaceholder.title = "Penetration Testing Methodologies and Frameworks";
+ethicalHackingPenetrationTestingMethodologiesPlaceholder.description = "Learn how to scope and conduct authorized penetration tests using structured methodologies and professional frameworks, apply an assessment lifecycle safely, and document findings through guided scenarios and a final project.";
+ethicalHackingPenetrationTestingMethodologiesPlaceholder.level = "Beginner";
+ethicalHackingPenetrationTestingMethodologiesPlaceholder.delivery = ethicalHackingPenetrationTestingMethodologiesAndFrameworksAuthoredDelivery;
 
 // Apply the requested beginner-level Networking for Cybersecurity catalog in place.
 // Preserve every existing lesson ID, position, URL, progress key, and delivery.
