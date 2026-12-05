@@ -29,6 +29,12 @@ const userSchema = new mongoose.Schema(
       default: "user",
     },
 
+    appMemberships: {
+      type: [String],
+      default: [],
+      index: true,
+    },
+
     isActive: {
       type: Boolean,
       default: true,

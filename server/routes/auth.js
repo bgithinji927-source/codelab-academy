@@ -4,6 +4,7 @@ const jwt = require("jsonwebtoken");
 const User = require("../models/User");
 const ensureAuth = require("../middleware/ensureAuth");
 const { isAdministrator } = require("../lib/admin");
+const { CODELAB_APP_ID, ensureCodeLabMembership } = require("../lib/appScope");
 
 const router = express.Router();
 
@@ -61,6 +62,7 @@ router.post("/register", async (req, res) => {
       name,
       email,
       password: hashedPassword,
+      appMemberships: [CODELAB_APP_ID],
       xp: 0,
       level: 1,
       completedLessons: 0,
@@ -94,6 +96,7 @@ router.get("/me", ensureAuth, async (req, res) => {
   try {
     const user = await User.findById(req.user.id);
     if (!user) return res.status(404).json({ success: false, message: "User not found" });
+    await ensureCodeLabMembership(user);
     return res.json({ success: true, user: serializeUser(user) });
   } catch (error) {
     console.error("Current user lookup error:", error);
@@ -269,6 +272,7 @@ router.post("/login", async (req, res) => {
       });
     }
 
+    await ensureCodeLabMembership(user);
     const secret = process.env.JWT_SECRET || "devsecret";
     const token = jwt.sign({ id: user._id }, secret, { expiresIn: "7d" });
 

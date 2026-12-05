@@ -14,6 +14,7 @@ const ensureAuth = require("../middleware/ensureAuth");
 const ensureAdmin = require("../middleware/ensureAdmin");
 const { ensureChallengeBank, getPlatformSettings } = require("../lib/challenges");
 const { getCatalogCourses, getCatalogLessons } = require("../lib/catalog");
+const { CODELAB_APP_ID, getCodeLabUserScope } = require("../lib/appScope");
 const {
   uploadVideoFile,
   deleteVideoFile,
@@ -106,7 +107,9 @@ function parseTeachingMaterialUpload(req, res, next) {
   });
 }
 
-function safeUser(user) {
+function safeUser(user, codeLabCourseIds) {
+  const codeLabCourseIdSet = new Set(codeLabCourseIds || []);
+  const courseProgress = (user.courseProgress || []).filter((item) => codeLabCourseIdSet.has(String(item.courseId || "")));
   return {
     id: String(user._id),
     name: user.name,
@@ -117,9 +120,9 @@ function safeUser(user) {
     level: user.level || 1,
     dayStreak: user.dayStreak || 0,
     badges: user.badges || 0,
-    completedLessons: user.completedLessons || 0,
-    coursesStarted: user.coursesStarted || 0,
-    courseProgress: user.courseProgress || [],
+    completedLessons: courseProgress.reduce((total, item) => total + (Number(item.lessonsCompleted) || 0), 0),
+    coursesStarted: courseProgress.length,
+    courseProgress,
     dailyChallenge: user.dailyChallenge
       ? {
           attempts: user.dailyChallenge.attempts || 0,
@@ -178,9 +181,10 @@ router.get("/summary", async (req, res) => {
       });
     }
 
+    const { filter: codeLabUserFilter } = await getCodeLabUserScope();
     const [users, activeUsers, challengeCount, activeChallenges, courses] = await Promise.all([
-      User.countDocuments({}).maxTimeMS(5000),
-      User.countDocuments({ isActive: { $ne: false } }).maxTimeMS(5000),
+      User.countDocuments(codeLabUserFilter).maxTimeMS(5000),
+      User.countDocuments({ $and: [codeLabUserFilter, { isActive: { $ne: false } }] }).maxTimeMS(5000),
       Challenge.countDocuments({}).maxTimeMS(5000),
       Challenge.countDocuments({ active: true }).maxTimeMS(5000),
       getCatalogCourses({ includeInactive: true }),
@@ -209,7 +213,8 @@ router.get("/users", async (req, res) => {
     if (mongoose.connection.readyState !== 1) {
       return res.status(503).json({ success: false, databaseUnavailable: true, message: "MongoDB is not connected; user records are unavailable." });
     }
-    const users = await User.find({})
+    const { filter: codeLabUserFilter, courseIds } = await getCodeLabUserScope();
+    const users = await User.find(codeLabUserFilter)
       .maxTimeMS(5000)
       .select("name email role isActive xp level dayStreak badges completedLessons coursesStarted courseProgress dailyChallenge createdAt updatedAt")
       .sort({ createdAt: -1 })
@@ -218,7 +223,7 @@ router.get("/users", async (req, res) => {
       success: true,
       database: { connected: true, state: "connected", source: "mongodb" },
       count: users.length,
-      users: users.map(safeUser),
+      users: users.map((user) => safeUser(user, courseIds)),
     });
   } catch (error) {
     console.error("Admin users error:", error);
@@ -231,19 +236,25 @@ router.get("/waitlist", async (req, res) => {
     if (mongoose.connection.readyState !== 1) {
       return res.status(503).json({ success: false, databaseUnavailable: true, message: "MongoDB is not connected; waitlist records are unavailable." });
     }
-    const users = await User.find({ "waitlistedCourses.0": { $exists: true } })
+    const { filter: codeLabUserFilter, courseIds } = await getCodeLabUserScope();
+    const courseIdSet = new Set(courseIds);
+    const users = await User.find({
+      $and: [codeLabUserFilter, { "waitlistedCourses.courseId": { $in: courseIds } }],
+    })
       .select("name email waitlistedCourses")
       .lean();
-    const entries = users.flatMap((user) => (user.waitlistedCourses || []).map((item) => ({
-      courseId: item.courseId,
-      courseTitle: item.courseTitle,
-      joinedAt: item.joinedAt,
-      learner: {
-        id: String(user._id),
-        name: user.name,
-        email: user.email,
-      },
-    }))).sort((a, b) => new Date(b.joinedAt || 0).getTime() - new Date(a.joinedAt || 0).getTime());
+    const entries = users.flatMap((user) => (user.waitlistedCourses || [])
+      .filter((item) => courseIdSet.has(String(item.courseId || "")))
+      .map((item) => ({
+        courseId: item.courseId,
+        courseTitle: item.courseTitle,
+        joinedAt: item.joinedAt,
+        learner: {
+          id: String(user._id),
+          name: user.name,
+          email: user.email,
+        },
+      }))).sort((a, b) => new Date(b.joinedAt || 0).getTime() - new Date(a.joinedAt || 0).getTime());
     return res.json({ success: true, count: entries.length, entries });
   } catch (error) {
     console.error("Admin waitlist error:", error);
@@ -281,12 +292,17 @@ router.patch("/users/:userId", async (req, res) => {
       });
     }
 
-    const user = await User.findByIdAndUpdate(req.params.userId, { $set: updates }, { new: true, runValidators: true })
+    const { filter: codeLabUserFilter, courseIds } = await getCodeLabUserScope();
+    const user = await User.findOneAndUpdate(
+      { _id: req.params.userId, ...codeLabUserFilter },
+      { $set: updates, $addToSet: { appMemberships: CODELAB_APP_ID } },
+      { new: true, runValidators: true }
+    )
       .select("name email role isActive xp level dayStreak badges completedLessons coursesStarted courseProgress dailyChallenge createdAt updatedAt")
       .lean();
     if (!user) return res.status(404).json({ success: false, message: "User not found" });
 
-    return res.json({ success: true, user: safeUser(user) });
+    return res.json({ success: true, user: safeUser(user, courseIds) });
   } catch (error) {
     console.error("Admin update user error:", error);
     return res.status(500).json({ success: false, message: "Could not update user" });
