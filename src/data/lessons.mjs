@@ -63,6 +63,7 @@ import cybersecurityFundamentalsSecureHabitsCultureMarkdown from "./cybersecurit
 import cybersecurityFundamentalsIntermediatePatternsCompositionMarkdown from "./cybersecurityFundamentalsIntermediatePatternsCompositionLessonContent.mjs";
 import ethicalHackingIntroductionMarkdown from "./ethicalHackingIntroductionLessonContent.mjs";
 import ethicalHackingConceptsTypesTerminologiesMarkdown from "./ethicalHackingConceptsTypesTerminologiesLessonContent.mjs";
+import ethicalHackingLawsEthicsLegalAuthorizationMarkdown from "./ethicalHackingLawsEthicsLegalAuthorizationLessonContent.mjs";
 import networkingForCybersecurityIntroductionMarkdown from "./networkingForCybersecurityIntroductionLessonContent.mjs";
 import networkingForCybersecurityNetworkTypesMarkdown from "./networkingForCybersecurityNetworkTypesLessonContent.mjs";
 import networkingForCybersecurityTopologiesMarkdown from "./networkingForCybersecurityTopologiesLessonContent.mjs";
@@ -1977,6 +1978,12 @@ const ethicalHackingConceptsTypesTerminologiesAuthoredDelivery = makeAuthoredMar
   ethicalHackingConceptsTypesTerminologiesMarkdown,
   "ethical-hacking-basics-02-attack-surface-mapping-in-a-lab",
   "A complete, four-part lesson on ethical hacking concepts and terminology, including vulnerabilities, exploits, payloads, attack surfaces, risk, security principles, hacker classifications, assessment types, technical terminology, and a practical security concepts project.",
+  {}
+);
+const ethicalHackingLawsEthicsLegalAuthorizationAuthoredDelivery = makeAuthoredMarkdownDelivery(
+  ethicalHackingLawsEthicsLegalAuthorizationMarkdown,
+  "ethical-hacking-basics-03-controlled-validation",
+  "A four-part lesson on cybersecurity law and ethics, Kenyan legal requirements, written authorization and scope, privacy and data handling, responsible disclosure, professional practice, and applied ethical decision-making.",
   {}
 );
 const networkingForCybersecurityIntroductionAuthoredDelivery = makeAuthoredMarkdownDelivery(
@@ -4837,6 +4844,18 @@ ethicalHackingConceptsPlaceholder.title = "Hacking Concepts, Types and Terminolo
 ethicalHackingConceptsPlaceholder.description = "Learn the core language of ethical hacking, including system components, vulnerabilities, exploits, risk, the CIA Triad, hacker classifications, testing approaches, common security terminology, tools, and applied assessment.";
 ethicalHackingConceptsPlaceholder.level = "Beginner";
 ethicalHackingConceptsPlaceholder.delivery = ethicalHackingConceptsTypesTerminologiesAuthoredDelivery;
+
+// Replace the existing Ethical Hacking law and ethics placeholder with attachment 14.
+const ethicalHackingLawsEthicsLegalAuthorizationPlaceholder = lessons["ethical-hacking-basics"]?.find(
+  (lesson) => lesson.id === "ethical-hacking-basics-03-controlled-validation"
+);
+if (!ethicalHackingLawsEthicsLegalAuthorizationPlaceholder) {
+  throw new Error("Could not find the existing Ethical Hacking law and ethics lesson placeholder");
+}
+ethicalHackingLawsEthicsLegalAuthorizationPlaceholder.title = "Ethical Hacking Laws, Ethics and Legal Authorization";
+ethicalHackingLawsEthicsLegalAuthorizationPlaceholder.description = "Learn how cybersecurity law and professional ethics shape ethical hacking, including Kenyan legal requirements, written authorization, scope, privacy, responsible disclosure, and safe real-world practice.";
+ethicalHackingLawsEthicsLegalAuthorizationPlaceholder.level = "Beginner";
+ethicalHackingLawsEthicsLegalAuthorizationPlaceholder.delivery = ethicalHackingLawsEthicsLegalAuthorizationAuthoredDelivery;
 
 // Apply the requested beginner-level Networking for Cybersecurity catalog in place.
 // Preserve every existing lesson ID, position, URL, progress key, and delivery.
