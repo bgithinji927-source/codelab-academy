@@ -1586,3 +1586,25 @@
   top: 0;
   z-index: 1;
 }
+
+.admin-page .admin-lesson-table-wrap,
+.admin-page .admin-challenge-table-wrap,
+.admin-page .admin-waitlist-table-wrap {
+  max-height: min(62vh, 620px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.admin-page .admin-lesson-table-wrap .admin-table thead th,
+.admin-page .admin-challenge-table-wrap .admin-table thead th,
+.admin-page .admin-waitlist-table-wrap .admin-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.admin-page .admin-lesson-table-wrap .admin-lesson-editor {
+  grid-column: auto;
+  padding: 14px;
+  border: 0;
+}
