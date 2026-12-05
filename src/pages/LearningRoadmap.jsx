@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, BookOpen, CheckCircle2, Clock3, LoaderCircle, Map, Play, Sparkles } from "lucide-react";
+import { ArrowLeft, BookOpen, CheckCircle2, Clock3, LoaderCircle, Map as MapIcon, Play, Sparkles } from "lucide-react";
 import fetchWithAuth from "../utils/fetchWithAuth";
 import "./LearningRoadmap.css";
 
@@ -97,7 +97,7 @@ function LearningRoadmap({ user, onBack, onOpenCourse }) {
           <ArrowLeft size={20} /> Back to Dashboard
         </button>
         <div className="roadmap-title">
-          <Map size={32} className="roadmap-icon" />
+          <MapIcon size={32} className="roadmap-icon" />
           <div>
             <h1>Your Learning Roadmap</h1>
             <p>Courses you chose, organized into their real lesson sequence.</p>
