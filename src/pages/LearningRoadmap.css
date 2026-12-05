@@ -481,3 +481,42 @@
     padding: 20px;
   }
 }
+
+
+/* Personalized course roadmap */
+.roadmap-personalized-main { max-width: 1180px; padding-top: 30px; }
+.roadmap-empty { min-height: 170px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 28px; text-align: center; color: #687083; background: #fff; border: 1px solid #e9e8ef; border-radius: 16px; }
+.roadmap-empty h2, .roadmap-empty p { margin: 0; }
+.roadmap-error { color: #a32632; }
+.roadmap-loading-icon { animation: roadmap-spin 1s linear infinite; }
+@keyframes roadmap-spin { to { transform: rotate(360deg); } }
+.roadmap-course-section, .roadmap-selected-course { margin-bottom: 26px; padding: 26px; background: #fff; border: 1px solid #e9e8ef; border-radius: 18px; box-shadow: 0 8px 25px rgba(40,25,80,.04); }
+.roadmap-section-heading, .roadmap-selected-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 20px; }
+.roadmap-section-heading h2, .roadmap-selected-heading h2 { margin: 8px 0 6px; color: #101426; font-size: 22px; }
+.roadmap-section-heading p, .roadmap-selected-heading p { margin: 0; color: #687083; line-height: 1.5; }
+.roadmap-section-kicker { display: inline-flex; align-items: center; gap: 6px; color: #7040e8; font-size: 11px; font-weight: 800; letter-spacing: .09em; }
+.roadmap-course-count { flex: none; padding: 7px 12px; border-radius: 20px; background: #f3efff; color: #7040e8; font-size: 12px; font-weight: 700; }
+.roadmap-course-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(210px,1fr)); gap: 12px; }
+.roadmap-course-card { display: flex; min-width: 0; flex-direction: column; gap: 9px; padding: 16px; text-align: left; background: #fff; border: 1px solid #e5e2ed; border-radius: 13px; cursor: pointer; font: inherit; transition: .18s ease; }
+.roadmap-course-card:hover, .roadmap-course-card.active { border-color: #7040e8; box-shadow: 0 5px 18px rgba(112,64,232,.11); }
+.roadmap-course-card.active { background: #faf8ff; }
+.roadmap-course-category { color: #7040e8; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.roadmap-course-card strong { color: #101426; font-size: 15px; }
+.roadmap-course-level, .roadmap-course-progress-copy { color: #687083; font-size: 12px; }
+.roadmap-course-progress, .roadmap-progress-track { display: block; height: 6px; overflow: hidden; border-radius: 6px; background: #eeeaf5; }
+.roadmap-course-progress i, .roadmap-progress-track i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg,#7040e8,#9b76f1); }
+.roadmap-continue-btn { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 7px; padding: 10px 14px; color: #fff; background: #7040e8; border: 0; border-radius: 9px; font-weight: 700; cursor: pointer; }
+.roadmap-lesson-list { display: flex; flex-direction: column; }
+.roadmap-lesson-row { display: grid; grid-template-columns: 38px minmax(0,1fr) auto auto; align-items: center; gap: 14px; padding: 15px 4px; border-top: 1px solid #efedf3; }
+.roadmap-lesson-number { display: grid; width: 32px; height: 32px; place-items: center; color: #7040e8; background: #f3efff; border-radius: 50%; font-size: 12px; font-weight: 800; }
+.roadmap-lesson-row.completed .roadmap-lesson-number { color: #16a16a; background: #eaf8f1; }
+.roadmap-lesson-copy { display: flex; min-width: 0; flex-direction: column; gap: 4px; }
+.roadmap-lesson-copy strong { color: #202338; font-size: 14px; }
+.roadmap-lesson-copy span { overflow: hidden; color: #687083; font-size: 12px; text-overflow: ellipsis; }
+.roadmap-lesson-meta { display: inline-flex; align-items: center; gap: 5px; color: #808697; font-size: 11px; white-space: nowrap; }
+.roadmap-lesson-status { padding: 5px 9px; color: #687083; background: #f3f3f6; border-radius: 20px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.roadmap-lesson-status.completed { color: #148456; background: #eaf8f1; }
+.roadmap-lesson-status.in-progress, .roadmap-lesson-status.up-next { color: #6840cc; background: #f3efff; }
+.roadmap-progress-footer { display: grid; grid-template-columns: auto minmax(80px,1fr) auto; align-items: center; gap: 12px; margin-top: 18px; padding-top: 16px; border-top: 1px solid #efedf3; color: #687083; font-size: 12px; }
+.roadmap-progress-footer strong { color: #7040e8; }
+@media(max-width:700px) { .roadmap-course-section,.roadmap-selected-course { padding: 18px; } .roadmap-section-heading,.roadmap-selected-heading { flex-direction: column; } .roadmap-lesson-row { grid-template-columns: 34px minmax(0,1fr) auto; gap: 9px; } .roadmap-lesson-meta { display:none; } .roadmap-lesson-status { font-size: 10px; } .roadmap-progress-footer { grid-template-columns: 1fr auto; } .roadmap-progress-track { grid-column: 1 / -1; grid-row: 2; } }

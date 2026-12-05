@@ -228,6 +228,7 @@ const userSchema = new mongoose.Schema(
     dailyChallenge: {
       date: String,
       challengeId: String,
+      courseId: String,
       assignedAt: Date,
       expiresAt: Date,
       viewedAt: Date,

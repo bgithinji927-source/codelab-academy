@@ -493,7 +493,7 @@ function Dashboard({ user, onLogout, onViewCourses, onRequireAuth, onUserUpdated
 
   // Show Learning Roadmap page
   if (activeView === "roadmap") {
-    return <LearningRoadmap user={user} onBack={() => setActiveView("dashboard")} />;
+    return <LearningRoadmap user={user} onBack={() => setActiveView("dashboard")} onOpenCourse={openCourseWithKai} />;
   }
 
   if (activeView === "admin" && (user?.isAdmin || user?.role === "admin")) {

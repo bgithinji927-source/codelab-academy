@@ -1,247 +1,194 @@
-import { useEffect, useState } from "react";
-import { ArrowLeft, Map, Lock, CheckCircle2, Zap, BookOpen, Trophy, ArrowRight } from "lucide-react";
-import createStore from "../data/store";
+import { useEffect, useMemo, useState } from "react";
+import { ArrowLeft, BookOpen, CheckCircle2, Clock3, LoaderCircle, Map, Play, Sparkles } from "lucide-react";
 import fetchWithAuth from "../utils/fetchWithAuth";
 import "./LearningRoadmap.css";
 
-function LearningRoadmap({ user, onBack }) {
-  const store = createStore();
-  const state = store.getState();
-  
-  const [selectedPath, setSelectedPath] = useState("frontend");
-  const [expandedModule, setExpandedModule] = useState(null);
-  const [paths, setPaths] = useState(state.learningPaths);
-  const [userProgress, setUserProgress] = useState({ xp: 0, courseProgress: [] });
+function getSelectedCourseIds(userData) {
+  const candidates = [
+    ...(userData?.learningAssessments || []).map((item) => ({ id: item.courseId, date: item.completedAt })),
+    ...(userData?.courseProgress || []).map((item) => ({ id: item.courseId, date: item.lastAccessedAt || item.startedAt })),
+    ...(userData?.currentCourse?.id ? [{ id: userData.currentCourse.id, date: new Date().toISOString(), active: true }] : []),
+  ].filter((item) => item.id);
+  candidates.sort((a, b) => Number(Boolean(b.active)) - Number(Boolean(a.active)) || new Date(b.date || 0) - new Date(a.date || 0));
+  return [...new Set(candidates.map((item) => String(item.id)))];
+}
+
+function LearningRoadmap({ user, onBack, onOpenCourse }) {
+  const [courses, setCourses] = useState([]);
+  const [selectedCourseId, setSelectedCourseId] = useState("");
+  const [userProgress, setUserProgress] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     let mounted = true;
-    fetchWithAuth(`/api/kai/progress/${user?.id}`)
-      .then((response) => response.json())
-      .then((data) => {
-        if (!mounted || !data.success || !data.user) return;
-        setUserProgress(data.user);
-        const progressByCourse = new Map((data.user.courseProgress || []).map((item) => [String(item.courseId), item]));
-        setPaths((current) => Object.fromEntries(Object.entries(current).map(([pathKey, path]) => [pathKey, {
-          ...path,
-          modules: path.modules.map((module) => {
-            const saved = progressByCourse.get(`${pathKey}-${module.id}`);
-            const progress = saved?.totalLessons ? Math.min(100, Math.round(((saved.lessonsCompleted || 0) / saved.totalLessons) * 100)) : 0;
-            return { ...module, progress, status: progress === 100 ? "completed" : module.id === 1 || progress > 0 ? "in-progress" : "locked" };
-          }),
-        }])));
-      })
-      .catch(() => {})
-      ;
+
+    async function loadRoadmap() {
+      setLoading(true);
+      setError("");
+      try {
+        const [progressResponse, catalogResponse] = await Promise.all([
+          fetchWithAuth(`/api/kai/progress/${user?.id}`),
+          fetch("/api/catalog/courses"),
+        ]);
+        const [progressData, catalogData] = await Promise.all([
+          progressResponse.json(),
+          catalogResponse.json(),
+        ]);
+        if (!progressResponse.ok || !progressData.success || !progressData.user) {
+          throw new Error(progressData.message || "Could not load your course progress.");
+        }
+        if (!catalogResponse.ok || !catalogData.success) {
+          throw new Error(catalogData.message || "Could not load the course catalog.");
+        }
+
+        const account = progressData.user;
+        const courseIds = getSelectedCourseIds(account);
+        const courseMap = new Map((catalogData.courses || []).map((course) => [String(course.id), course]));
+        const progressByCourse = new Map((account.courseProgress || []).map((item) => [String(item.courseId), item]));
+        const selectedCourses = await Promise.all(courseIds.map(async (courseId) => {
+          const course = courseMap.get(courseId);
+          if (!course) return null;
+          const response = await fetch(`/api/catalog/courses/${encodeURIComponent(courseId)}/lessons`);
+          const data = await response.json();
+          if (!response.ok || !data.success) return { ...course, lessons: [], progress: progressByCourse.get(courseId) || null };
+          return { ...course, lessons: data.lessons || [], progress: progressByCourse.get(courseId) || null };
+        }));
+        const availableCourses = selectedCourses.filter(Boolean);
+        if (!mounted) return;
+        setUserProgress(account);
+        setCourses(availableCourses);
+        setSelectedCourseId((current) => availableCourses.some((course) => String(course.id) === current)
+          ? current
+          : String(availableCourses[0]?.id || ""));
+      } catch (loadError) {
+        if (mounted) setError(loadError.message || "Could not load your personalized roadmap.");
+      } finally {
+        if (mounted) setLoading(false);
+      }
+    }
+
+    loadRoadmap();
     return () => { mounted = false; };
   }, [user?.id]);
 
-  const currentPath = paths[selectedPath];
+  const selectedCourse = useMemo(
+    () => courses.find((course) => String(course.id) === selectedCourseId) || courses[0] || null,
+    [courses, selectedCourseId]
+  );
+  const lessons = selectedCourse?.lessons || [];
+  const progress = selectedCourse?.progress || {};
+  const completedIds = new Set((progress.completedLessonIds || []).map(String));
+  const completedLessons = Math.max(0, Number(progress.lessonsCompleted) || 0);
+  const totalProgress = lessons.length ? Math.min(100, Math.round((completedLessons / lessons.length) * 100)) : 0;
 
-  const getStatusIcon = (status) => {
-    switch (status) {
-      case "completed":
-        return <CheckCircle2 size={20} className="status-icon completed" />;
-      case "in-progress":
-        return <Zap size={20} className="status-icon in-progress" />;
-      case "locked":
-        return <Lock size={20} className="status-icon locked" />;
-      default:
-        return null;
-    }
+  const getLessonStatus = (lesson, index) => {
+    if (completedIds.has(String(lesson.id)) || index < completedLessons) return "Completed";
+    if (String(userProgress?.currentCourse?.id || "") === String(selectedCourse?.id)
+      && String(userProgress?.currentLesson?.id || "") === String(lesson.id)) return "In progress";
+    if (index === completedLessons) return "Up next";
+    return "Later";
   };
-
-  const handleModuleClick = (moduleId) => {
-    const module = currentPath.modules.find(m => m.id === moduleId);
-    if (module && module.status !== "locked") {
-      setExpandedModule(expandedModule === moduleId ? null : moduleId);
-    }
-  };
-
-  const handleCompleteLesson = async (moduleId) => {
-    const updatedPaths = { ...paths };
-    const module = updatedPaths[selectedPath].modules.find(m => m.id === moduleId);
-    
-    if (module && module.progress < 100) {
-      // Increment progress
-      const progressStep = Math.round(100 / module.lessons);
-      module.progress = Math.min(module.progress + progressStep, 100);
-      
-      if (module.progress === 100) {
-        module.status = "completed";
-      }
-      
-      setPaths(updatedPaths);
-      try {
-        const completedCount = Math.round((module.progress / 100) * module.lessons);
-        const response = await fetchWithAuth("/api/kai/lesson/complete", {
-          method: "POST",
-          body: JSON.stringify({
-            courseId: `${selectedPath}-${moduleId}`,
-            lessonId: `${selectedPath}-${moduleId}-lesson-${completedCount}`,
-            summary: `Completed progress in ${module.title}`,
-          }),
-        });
-        const data = await response.json();
-        if (data.success && data.user) setUserProgress((current) => ({ ...current, ...data.user }));
-      } catch (error) {
-        console.error("Could not save roadmap progress:", error);
-      }
-    }
-  };
-
-  const totalProgress = currentPath.modules.length > 0 
-    ? Math.round(currentPath.modules.reduce((sum, m) => sum + m.progress, 0) / currentPath.modules.length)
-    : 0;
 
   return (
     <div className="roadmap-page">
-      {/* HEADER */}
       <header className="roadmap-header">
-        <button className="roadmap-back-btn" onClick={onBack}>
-          <ArrowLeft size={20} />
-          Back to Dashboard
+        <button className="roadmap-back-btn" onClick={onBack} type="button">
+          <ArrowLeft size={20} /> Back to Dashboard
         </button>
         <div className="roadmap-title">
           <Map size={32} className="roadmap-icon" />
           <div>
-            <h1>Learning Roadmap</h1>
-            <p>Follow your structured learning path to mastery</p>
+            <h1>Your Learning Roadmap</h1>
+            <p>Courses you chose, organized into their real lesson sequence.</p>
           </div>
         </div>
       </header>
 
-      {/* MAIN CONTENT */}
-      <main className="roadmap-main">
-        {/* PATH SELECTOR */}
-        <section className="path-selector">
-          <h2>Select Your Path</h2>
-          <div className="paths-grid">
-            {Object.entries(paths).map(([key, path]) => (
-              <button
-                key={key}
-                className={`path-card ${selectedPath === key ? "active" : ""}`}
-                onClick={() => setSelectedPath(key)}
-              >
-                <div className="path-header">
-                  <BookOpen size={24} />
-                  <h3>{path.title}</h3>
+      <main className="roadmap-main roadmap-personalized-main">
+        {loading ? (
+          <div className="roadmap-empty"><LoaderCircle className="roadmap-loading-icon" size={24} /><span>Building your roadmap from your courses…</span></div>
+        ) : error ? (
+          <div className="roadmap-empty roadmap-error">{error}</div>
+        ) : courses.length === 0 ? (
+          <div className="roadmap-empty">
+            <BookOpen size={28} />
+            <h2>Choose a course to build your roadmap</h2>
+            <p>When you choose a course and complete its short learning assessment, its lessons and progress will appear here automatically.</p>
+          </div>
+        ) : (
+          <>
+            <section className="roadmap-course-section">
+              <div className="roadmap-section-heading">
+                <div>
+                  <span className="roadmap-section-kicker"><Sparkles size={14} /> PERSONALIZED PATHS</span>
+                  <h2>Your selected courses</h2>
+                  <p>Choose a course to see its ordered lessons and current progress.</p>
                 </div>
-                <p>{path.description}</p>
-                <div className="path-progress">
-                  <div className="progress-bar-small">
-                    <div className="progress-fill-small" style={{ width: `${path.progress}%` }}></div>
+                <span className="roadmap-course-count">{courses.length} course{courses.length === 1 ? "" : "s"}</span>
+              </div>
+              <div className="roadmap-course-grid">
+                {courses.map((course) => {
+                  const courseProgress = course.progress || {};
+                  const completed = Math.max(0, Number(courseProgress.lessonsCompleted) || 0);
+                  const total = (course.lessons || []).length;
+                  const percent = total ? Math.min(100, Math.round((completed / total) * 100)) : 0;
+                  const selected = String(course.id) === String(selectedCourse?.id);
+                  return (
+                    <button
+                      className={`roadmap-course-card${selected ? " active" : ""}`}
+                      key={course.id}
+                      onClick={() => setSelectedCourseId(String(course.id))}
+                      type="button"
+                    >
+                      <span className="roadmap-course-category">{course.category || "COURSE"}</span>
+                      <strong>{course.title}</strong>
+                      <span className="roadmap-course-level">{course.level || "All levels"} · {total} lessons</span>
+                      <span className="roadmap-course-progress"><i style={{ width: `${percent}%` }} /></span>
+                      <span className="roadmap-course-progress-copy">{completed} of {total} lessons complete · {percent}%</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+
+            {selectedCourse && (
+              <section className="roadmap-selected-course">
+                <div className="roadmap-selected-heading">
+                  <div>
+                    <span className="roadmap-section-kicker"><BookOpen size={14} /> COURSE ROADMAP</span>
+                    <h2>{selectedCourse.title}</h2>
+                    <p>{selectedCourse.description || "Follow the lesson sequence and continue learning with Kai."}</p>
                   </div>
-                  <span className="progress-text">{path.progress}% Complete</span>
+                  {onOpenCourse && <button className="roadmap-continue-btn" type="button" onClick={() => onOpenCourse(selectedCourse)}><Play size={15} /> Continue with Kai</button>}
                 </div>
-                <div className="path-meta">
-                  <span>{path.duration}</span>
-                  <span>{path.difficulty}</span>
+                <div className="roadmap-lesson-list">
+                  {lessons.map((lesson, index) => {
+                    const status = getLessonStatus(lesson, index);
+                    const done = status === "Completed";
+                    return (
+                      <article className={`roadmap-lesson-row${done ? " completed" : ""}`} key={lesson.id}>
+                        <span className="roadmap-lesson-number">{done ? <CheckCircle2 size={19} /> : String(index + 1).padStart(2, "0")}</span>
+                        <div className="roadmap-lesson-copy">
+                          <strong>{lesson.title}</strong>
+                          <span>{lesson.description || lesson.objectives?.[0] || "Course lesson"}</span>
+                        </div>
+                        <span className="roadmap-lesson-meta"><Clock3 size={14} /> {lesson.estimatedTime || "Lesson"}</span>
+                        <span className={`roadmap-lesson-status ${status.toLowerCase().replaceAll(" ", "-")}`}>{status}</span>
+                      </article>
+                    );
+                  })}
+                  {lessons.length === 0 && <div className="roadmap-empty">No published lessons are available for this course yet.</div>}
                 </div>
-              </button>
-            ))}
-          </div>
-        </section>
-
-        {/* ROADMAP CONTENT */}
-        <section className="roadmap-content">
-          <div className="roadmap-info">
-            <h2>{currentPath.title}</h2>
-            <p>{currentPath.description}</p>
-          </div>
-
-          {/* MODULES */}
-          <div className="modules-container">
-            {currentPath.modules.map((module, idx) => (
-              <div key={module.id} className="module-wrapper">
-                {idx > 0 && <div className="module-connector"></div>}
-                <div
-                  className={`module-card module-${module.status}`}
-                  onClick={() => handleModuleClick(module.id)}
-                >
-                  <div className="module-header">
-                    <div className="module-status">
-                      {getStatusIcon(module.status)}
-                    </div>
-                    <div className="module-info">
-                      <h3>{module.title}</h3>
-                      <div className="module-progress-bar">
-                        <div className="module-progress-fill" style={{ width: `${module.progress}%` }}></div>
-                      </div>
-                      <div className="module-meta">
-                        <span>
-                          <BookOpen size={14} />
-                          {module.lessons} Lessons
-                        </span>
-                        <span>
-                          <Zap size={14} />
-                          +{module.xp} XP
-                        </span>
-                        <span>{module.duration}</span>
-                        <span className="progress-percent">{module.progress}%</span>
-                      </div>
-                    </div>
-                    <div className="module-expand">
-                      <ArrowRight
-                        size={20}
-                        className={expandedModule === module.id ? "expanded" : ""}
-                      />
-                    </div>
-                  </div>
-
-                  {/* EXPANDED CONTENT */}
-                  {expandedModule === module.id && (
-                    <div className="module-details">
-                      <h4>Topics:</h4>
-                      <ul>
-                        {module.lessons_list.map((lesson, i) => (
-                          <li key={i}>{lesson}</li>
-                        ))}
-                      </ul>
-                      <button 
-                        className="module-action-btn" 
-                        disabled={module.status === "locked"}
-                        onClick={() => handleCompleteLesson(module.id)}
-                      >
-                        {module.status === "completed" && "✓ Module Completed"}
-                        {module.status === "in-progress" && `Continue Learning (${module.progress}%)`}
-                        {module.status === "locked" && "Unlock After Previous Module"}
-                      </button>
-                    </div>
-                  )}
+                <div className="roadmap-progress-footer">
+                  <span>{completedLessons} / {lessons.length} lessons completed</span>
+                  <div className="roadmap-progress-track"><i style={{ width: `${totalProgress}%` }} /></div>
+                  <strong>{totalProgress}%</strong>
                 </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* PROGRESS CARD */}
-        <section className="progress-section">
-          <div className="progress-card">
-            <div className="progress-header">
-              <Trophy size={24} />
-              <h3>{currentPath.title} Progress</h3>
-            </div>
-            <div className="progress-stats">
-              <div className="stat">
-                <strong>{totalProgress}%</strong>
-                <p>Path Complete</p>
-              </div>
-              <div className="progress-bar">
-                <div className="progress-fill" style={{ width: `${totalProgress}%` }}></div>
-              </div>
-              <div className="stat">
-                <strong>{userProgress.xp || 0} XP</strong>
-                <p>Total Earned</p>
-              </div>
-            </div>
-            <p className="progress-message">
-              {totalProgress === 100 
-                ? "🎉 Congratulations! You've completed this path!" 
-                : `Keep going! You're ${totalProgress}% through ${currentPath.title}. Complete the next module to unlock the one after!`
-              }
-            </p>
-          </div>
-        </section>
+              </section>
+            )}
+          </>
+        )}
       </main>
     </div>
   );
