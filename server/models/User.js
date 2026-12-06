@@ -267,4 +267,13 @@ const userSchema = new mongoose.Schema(
   }
 );
 
+// Support CodeLab's legacy membership filter and the admin's newest-first user list.
+// appMemberships already has its own index above.
+userSchema.index({ "currentCourse.id": 1 });
+userSchema.index({ "courseProgress.courseId": 1 });
+userSchema.index({ "lessonSessions.courseId": 1 });
+userSchema.index({ "learningAssessments.courseId": 1 });
+userSchema.index({ "waitlistedCourses.courseId": 1 });
+userSchema.index({ createdAt: -1 });
+
 module.exports = mongoose.model("User", userSchema);
