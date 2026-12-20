@@ -129,13 +129,7 @@ app.get(/^(?!\/api(?:\/|$)).*/, (req, res) => {
 });
 
 // ============================================
-// START SERVER
+// APP EXPORT
 // ============================================
 
-const PORT = process.env.PORT || 5000;
-
-app.listen(PORT, "0.0.0.0", () => {
-  console.log(
-    `CodeLab Academy backend running on port ${PORT}`
-  );
-});
+module.exports = app;
