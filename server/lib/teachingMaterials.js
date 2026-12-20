@@ -1,5 +1,4 @@
 const mammoth = require("mammoth");
-const { PDFParse } = require("pdf-parse");
 const TeachingMaterial = require("../models/TeachingMaterial");
 const courseConsolidation = require("../../src/data/courseConsolidation.json");
 
@@ -21,6 +20,9 @@ async function extractDocumentText(buffer, mimeType, filename) {
   const type = String(mimeType || "").toLowerCase();
   const extension = String(filename || "").toLowerCase().split(".").pop();
   if (type === "application/pdf" || extension === "pdf") {
+    // pdf-parse loads optional native canvas dependencies. Keep it out of the
+    // serverless cold-start path used by authentication and other API routes.
+    const { PDFParse } = require("pdf-parse");
     const parser = new PDFParse({ data: buffer });
     try {
       const result = await parser.getText();
