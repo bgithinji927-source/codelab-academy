@@ -22,7 +22,7 @@ async function extractDocumentText(buffer, mimeType, filename) {
   if (type === "application/pdf" || extension === "pdf") {
     // pdf-parse loads optional native canvas dependencies. Keep it out of the
     // serverless cold-start path used by authentication and other API routes.
-    const { PDFParse } = require("pdf-parse");
+    const { PDFParse } = await import("pdf-parse");
     const parser = new PDFParse({ data: buffer });
     try {
       const result = await parser.getText();
